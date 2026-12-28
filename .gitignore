@@ -5,3 +5,4 @@ sc_*.mp4
 *.tmp.mp4
 video_only.mp4
 model/
+.vercel/

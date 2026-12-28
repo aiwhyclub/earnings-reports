@@ -3,6 +3,16 @@
 Anthropic(ANT) 나스닥 상장 분석과 Claude 2026 기능 종합 프로젝트의 소스와 결과물입니다.
 기준일은 2026-12-25입니다(미국·한국 휴장이라 최종 거래일 2026-12-24 종가 사용). 교육용 분석이며 투자 권유가 아닙니다.
 
+## 폴더 구성
+
+| 경로 | 내용 |
+|---|---|
+| `app/` | 웹에 배포되는 대시보드 앱 |
+| `outputs/` | 엑셀, PPT, PDF, HTML, SVG, 문서, 영상 결과물 |
+| `report/` | 데이터와 문서·앱 생성 스크립트 |
+| `video/` | 영상 생성 스크립트 |
+| `vercel.json` | Vercel 배포 설정 |
+
 ## 결과물 (`outputs/`)
 
 | 파일 | 내용 |
@@ -25,6 +35,42 @@ Anthropic(ANT) 나스닥 상장 분석과 Claude 2026 기능 종합 프로젝트
 ```bash
 cd app && python3 -m http.server 8765
 # 브라우저에서 http://localhost:8765/index.html
+```
+
+## 웹 배포 (Vercel)
+
+`app/` 폴더를 정적 사이트로 배포합니다. 설정은 저장소 루트의 `vercel.json`에 있습니다.
+
+| 설정 | 값 | 의미 |
+|---|---|---|
+| `framework` | `null` | 프레임워크 없음(Vercel의 "Other") |
+| `installCommand`, `buildCommand` | 빈 문자열 | 설치·빌드 단계 없음. 빌드된 `app/`을 그대로 사용 |
+| `outputDirectory` | `app` | 웹에 공개되는 폴더. `report/`, `video/`, `outputs/`는 사이트에 포함되지 않음 |
+
+### 처음 연결할 때
+
+1. [vercel.com/new](https://vercel.com/new)를 열고 GitHub 계정으로 로그인합니다.
+2. **Import Git Repository**에서 `aiwhyclub/anthropic-ipo`를 찾아 **Import**를 누릅니다.
+   목록에 없으면 Vercel GitHub 앱에 이 저장소 접근 권한을 줍니다.
+3. 설정은 바꾸지 않고 **Deploy**를 누릅니다. `vercel.json` 값이 적용됩니다.
+
+환경 변수와 API 키는 필요하지 않습니다.
+
+### 연결한 뒤
+
+- `main`에 푸시하면 운영 사이트가 자동으로 다시 배포됩니다.
+- 다른 브랜치에 푸시하면 미리보기 주소가 만들어집니다.
+
+### 데이터를 갱신할 때
+
+1. `report/data.py`, `report/features.py`를 고칩니다.
+2. `report/build_dash.py`를 실행해 `app/index.html`을 다시 만듭니다.
+3. 바뀐 `app/`을 커밋하고 `main`에 푸시합니다.
+
+### 배포 전에 로컬에서 확인
+
+```bash
+npx vercel build   # 결과: .vercel/output/static (app/과 같은 파일)
 ```
 
 ## 소스
