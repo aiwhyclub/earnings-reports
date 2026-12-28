@@ -3,5 +3,8 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "app"
+  "outputDirectory": "app",
+  "regions": [
+    "icn1"
+  ]
 }
