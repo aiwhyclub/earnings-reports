@@ -3,6 +3,8 @@
 Anthropic(ANT) 나스닥 상장 분석과 Claude 2026 기능 종합 프로젝트의 소스와 결과물입니다.
 기준일은 2026-12-25입니다(미국·한국 휴장이라 최종 거래일 2026-12-24 종가 사용). 교육용 분석이며 투자 권유가 아닙니다.
 
+**웹에서 보기:** https://anthropic-ipo-ten.vercel.app
+
 ## 폴더 구성
 
 | 경로 | 내용 |
@@ -39,6 +41,9 @@ cd app && python3 -m http.server 8765
 
 ## 웹 배포 (Vercel)
 
+- 운영 주소: https://anthropic-ipo-ten.vercel.app
+- 연결 상태: 이 저장소의 `main` 브랜치와 연결되어 있습니다.
+
 `app/` 폴더를 정적 사이트로 배포합니다. 설정은 저장소 루트의 `vercel.json`에 있습니다.
 
 | 설정 | 값 | 의미 |
@@ -47,7 +52,12 @@ cd app && python3 -m http.server 8765
 | `installCommand`, `buildCommand` | 빈 문자열 | 설치·빌드 단계 없음. 빌드된 `app/`을 그대로 사용 |
 | `outputDirectory` | `app` | 웹에 공개되는 폴더. `report/`, `video/`, `outputs/`는 사이트에 포함되지 않음 |
 
-### 처음 연결할 때
+### 자동 배포
+
+- `main`에 푸시하면 운영 사이트가 자동으로 다시 배포됩니다.
+- 다른 브랜치에 푸시하면 미리보기 주소가 만들어집니다.
+
+### 다른 Vercel 계정에 새로 연결할 때
 
 1. [vercel.com/new](https://vercel.com/new)를 열고 GitHub 계정으로 로그인합니다.
 2. **Import Git Repository**에서 `aiwhyclub/anthropic-ipo`를 찾아 **Import**를 누릅니다.
@@ -55,11 +65,6 @@ cd app && python3 -m http.server 8765
 3. 설정은 바꾸지 않고 **Deploy**를 누릅니다. `vercel.json` 값이 적용됩니다.
 
 환경 변수와 API 키는 필요하지 않습니다.
-
-### 연결한 뒤
-
-- `main`에 푸시하면 운영 사이트가 자동으로 다시 배포됩니다.
-- 다른 브랜치에 푸시하면 미리보기 주소가 만들어집니다.
 
 ### 데이터를 갱신할 때
 
@@ -99,12 +104,6 @@ npx vercel build   # 결과: .vercel/output/static (app/과 같은 파일)
 | `tts_mimic3.py`, `durs_v1.json` | v1 나레이션 (sherpa-onnx, mimic3 KSS) |
 | `omnivoice/`, `post_v2.sh`, `durs_v2.json` | v2 나레이션 (OmniVoice, k2-fsa) 생성 → 1.3배속 → 재렌더링 → 합치기 |
 | `omnivoice/gen_v3.py`, `post_v3.sh`, `durs_v3.json` | v3(기준일 12/25): 숫자가 바뀐 6장면만 다시 생성하고 전체 재렌더링 |
-
-## 다시 실행할 때 주의
-
-- 스크립트는 작업 당시 경로(`/home/claude/ant`, `/home/claude/vid`, `/home/claude/vid2`, `/home/claude/ov`, `/home/claude/app`)를 그대로 쓰고 있습니다. 다른 위치에서 실행하려면 경로를 바꿔야 합니다.
-- 음성 모델(OmniVoice 약 3.1GB, mimic3)과 중간 파일(wav, 장면별 mp4)은 저장소에 넣지 않았습니다. `video/omnivoice/setup.sh`가 모델을 받습니다.
-- 필요한 도구: Python 3 (openpyxl, Pillow, markdown, playwright), Node.js (pptxgenjs), ffmpeg, LibreOffice.
 
 ## 데이터 출처
 
