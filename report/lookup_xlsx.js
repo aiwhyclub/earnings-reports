@@ -41,4 +41,11 @@ function buildXlsx(c,d,src){const n=d.p.length,Y=COLS.slice(1,1+n),L=Y[n-1],P=Y[
  ['xl/worksheets/_rels/sheet1.xml.rels',`${H}<Relationships xmlns="${pkg}relationships"><Relationship Id="rId1" Type="${off}/drawing" Target="../drawings/drawing1.xml"/></Relationships>`],
  ['xl/drawings/drawing1.xml',drawing],['xl/drawings/_rels/drawing1.xml.rels',`${H}<Relationships xmlns="${pkg}relationships"><Relationship Id="rId1" Type="${off}/chart" Target="../charts/chart1.xml"/></Relationships>`],['xl/charts/chart1.xml',chart],
  ['xl/worksheets/sheet2.xml',sheet(s2,[24,110],'<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>')]])}
-function saveXlsx(c,d,src){const u=URL.createObjectURL(buildXlsx(c,d,src)),a=document.createElement('a');a.href=u;a.download=`${label(c).replace(/[^0-9A-Za-z가-힣 ._-]/g,' ').replace(/\s+/g,' ').trim()}_${c.t[0]}_${d.p.length}개년_실적.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+// 웹에서는 브라우저가 바로 저장하고, claude.ai 안에서는 claude.ai의 저장 기능(downloads)을 씁니다.
+const saver=()=>window.claude&&typeof claude.use=='function'?claude.use('downloads').catch(()=>null):null;saver();
+const DLMSG={declined:'',rate_limited:'저장 확인 창이 이미 열려 있습니다. 먼저 닫고 다시 눌러 주세요.'},WEB='https://anthropic-ipo-ten.vercel.app/';
+function dlNote(t,url){const p=$('#lkm');if(!p)return;p.textContent=t;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='웹 버전에서 내려받기';p.append(' ',a)}p.hidden=!t}
+async function saveXlsx(c,d,src){const blob=buildXlsx(c,d,src),name=`${label(c).replace(/[^0-9A-Za-z가-힣 ._-]/g,' ').replace(/\s+/g,' ').trim()}_${c.t[0]}_${d.p.length}개년_실적.xlsx`,w=saver(),web=`${WEB}#lookup?t=${encodeURIComponent(c.t[0])}`;dlNote('');
+ if(w){const D2=await w;if(!D2)return dlNote('이 화면에서는 파일을 저장할 수 없습니다.',web);
+  try{await D2.save({filename:name,data:blob})}catch(e){const m=DLMSG[e&&e.code];m==null?dlNote('이 화면에서는 파일을 저장하지 못했습니다.',web):dlNote(m)}return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
