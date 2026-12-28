@@ -1,10 +1,10 @@
-# anthropic-ipo
+# earnings-reports
 
 미국 상장사 이름이나 티커를 넣으면 최근 3년 실적을 차트와 엑셀로 보여 주는 웹 서비스입니다.
 Anthropic(ANT)은 상장 분석과 Claude 2026 기능까지 담은 확장판 결과를 함께 제공합니다.
 교육용이며 투자 권유가 아닙니다.
 
-**웹에서 보기:** https://anthropic-ipo-ten.vercel.app
+**웹에서 보기:** https://earnings-reports-viewer.vercel.app
 
 ## 서비스 구성
 
@@ -89,7 +89,8 @@ cd app && python3 -m http.server 8765
 
 ## 웹 배포 (Vercel)
 
-- 운영 주소: https://anthropic-ipo-ten.vercel.app
+- 운영 주소: https://earnings-reports-viewer.vercel.app
+- 이전 주소 https://anthropic-ipo-ten.vercel.app 은 새 주소로 이동합니다.
 - 연결 상태: 이 저장소의 `main` 브랜치와 연결되어 있습니다.
 
 `app/` 폴더를 정적 사이트로 배포합니다. 설정은 저장소 루트의 `vercel.json`에 있습니다.
@@ -108,7 +109,7 @@ cd app && python3 -m http.server 8765
 ### 다른 Vercel 계정에 새로 연결할 때
 
 1. [vercel.com/new](https://vercel.com/new)를 열고 GitHub 계정으로 로그인합니다.
-2. **Import Git Repository**에서 `aiwhyclub/anthropic-ipo`를 찾아 **Import**를 누릅니다.
+2. **Import Git Repository**에서 `aiwhyclub/earnings-reports`를 찾아 **Import**를 누릅니다.
    목록에 없으면 Vercel GitHub 앱에 이 저장소 접근 권한을 줍니다.
 3. 설정은 바꾸지 않고 **Deploy**를 누릅니다. `vercel.json` 값이 적용됩니다.
 
