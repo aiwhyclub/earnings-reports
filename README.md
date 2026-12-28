@@ -1,15 +1,41 @@
 # anthropic-ipo
 
-Anthropic(ANT) 나스닥 상장 분석과 Claude 2026 기능 종합 프로젝트의 소스와 결과물입니다.
-기준일은 2026-12-25입니다(미국·한국 휴장이라 최종 거래일 2026-12-24 종가 사용). 교육용 분석이며 투자 권유가 아닙니다.
+미국 상장사 이름이나 티커를 넣으면 최근 3년 실적을 차트와 엑셀로 보여 주는 웹 서비스입니다.
+Anthropic(ANT)은 상장 분석과 Claude 2026 기능까지 담은 확장판 결과를 함께 제공합니다.
+교육용이며 투자 권유가 아닙니다.
 
 **웹에서 보기:** https://anthropic-ipo-ten.vercel.app
+
+## 서비스 구성
+
+| 구분 | 입력 | 결과 |
+|---|---|---|
+| **기본** 기업 실적 조회 | 한글 이름, 영어 이름, 티커 (예: 애플, Tesla, NVDA) | 매출·영업이익·순이익 3개년 차트, 쉬운 문장 요약, 상세 표, 엑셀 내려받기 |
+| **확장판** Anthropic IPO | 앤트로픽 또는 ANT 검색, 왼쪽 메뉴의 확장판 | 기본 결과와 17개 분석 화면 (상장 일정, 공모, 주가, 계산기, 기능 DB, 영상 등) |
+
+- 결과 화면은 주소로 바로 열고 공유할 수 있습니다. 예: `/#lookup?t=AAPL`
+- 엑셀은 브라우저에서 바로 만듭니다. 원자료, 계산식, 차트, SEC 원문 링크가 들어 있습니다.
+
+### 데이터 기준
+
+| 항목 | 기본 (기업 실적 조회) | 확장판 (Anthropic IPO) |
+|---|---|---|
+| 기준일 | 2026-12-28 | 2026-12-25 (최종 거래일 2026-12-24 종가) |
+| 출처 | SEC XBRL 재무 데이터 | SEC 424B4 투자설명서 등 |
+| 범위 | 7,940개 회사 가운데 실적이 있는 5,463개 | Anthropic 1개 |
+| 원화 환산 | 모든 연도에 1,338.20원/USD 적용 | 1,338.20원/USD |
+
+- 실적은 실시간 조회가 아니라 미리 받아 둔 자료입니다. SEC가 Vercel 서버의 접속을 차단해(403) 자료를 저장소에 넣었습니다.
+- 달러가 아닌 통화로 보고하는 회사는 그 통화 그대로 표시합니다.
+- 한국 회사의 미국 상장 주식과 TSMC는 2024년 12월까지의 자료입니다. SK하이닉스는 SEC에 연간 실적이 아직 없습니다.
+- 규모가 작은 회사 등 347곳은 일부 연도의 순이익이 반올림된 값일 수 있습니다. 해당 회사 화면에 안내가 나옵니다.
 
 ## 폴더 구성
 
 | 경로 | 내용 |
 |---|---|
-| `app/` | 웹에 배포되는 대시보드 앱 |
+| `app/` | 웹에 배포되는 앱 (기본 + 확장판) |
+| `app/data/` | 기업 실적 자료: 회사 목록 `index.json`, 실적 `c/0.json` ~ `c/99.json` |
 | `outputs/` | 엑셀, PPT, PDF, HTML, SVG, 문서, 영상 결과물 |
 | `report/` | 데이터와 문서·앱 생성 스크립트 |
 | `video/` | 영상 생성 스크립트 |
@@ -28,11 +54,11 @@ Anthropic(ANT) 나스닥 상장 분석과 Claude 2026 기능 종합 프로젝트
 | `Anthropic_IPO_영상스토리보드.md` | 처음 기획한 10장면 스토리보드 |
 | `Anthropic_IPO_모션그래픽_v3.mp4` | 최종 영상(기준일 2026-12-25): 16:9, 3분 15초, OmniVoice 나레이션 1.3배속, 숫자 자막 |
 
-## 대시보드 앱 (`app/`)
+## 앱 (`app/`)
 
-`app/index.html`은 위 결과물 전체를 17개 화면으로 보여 주는 대시보드입니다.
+`app/index.html` 한 파일에 기업 실적 조회와 Anthropic 확장판 17개 화면이 들어 있습니다.
 달러 금액에는 원화를 함께 표시합니다(1,338.20원/USD, 서울외국환중개 매매기준율 2026-12-24).
-`index.html`이 같은 폴더의 영상·슬라이드 이미지·다이어그램을 상대 경로로 읽으므로, 폴더째 정적 서버로 엽니다.
+`index.html`이 같은 폴더의 실적 자료·영상·슬라이드 이미지·다이어그램을 상대 경로로 읽으므로, 폴더째 정적 서버로 엽니다.
 
 ```bash
 cd app && python3 -m http.server 8765
@@ -66,7 +92,17 @@ cd app && python3 -m http.server 8765
 
 환경 변수와 API 키는 필요하지 않습니다.
 
-### 데이터를 갱신할 때
+### 기업 실적 자료를 갱신할 때
+
+1. SEC에 접속할 수 있는 컴퓨터에서 실행합니다. SEC는 연락처가 적힌 `SEC_USER_AGENT`를 요구합니다.
+   ```bash
+   SEC_USER_AGENT="회사이름 담당자@회사도메인" node report/companies/build.js
+   ```
+2. 바뀐 `app/data/`를 커밋하고 `main`에 푸시합니다.
+
+받은 원본은 `report/companies/.cache/`에 남고, 있으면 다시 받지 않습니다. 새 자료를 받으려면 이 폴더를 비우고 실행합니다.
+
+### Anthropic 확장판을 갱신할 때
 
 1. `report/data.py`, `report/features.py`를 고칩니다.
 2. `report/build_dash.py`를 실행해 `app/index.html`을 다시 만듭니다.
@@ -92,7 +128,11 @@ npx vercel build   # 결과: .vercel/output/static (app/과 같은 파일)
 | `deck_spec.json`, `render_deck.js` | PPT 생성 (pptxgenjs) |
 | `build_html.py` | 6탭 인터랙티브 HTML |
 | `build_svg.py` | 3트랙 다이어그램 SVG |
-| `build_dash.py`, `dash_template.html` | 대시보드 앱 빌드 (현재 버전) |
+| `build_dash.py`, `dash_template.html` | 앱 빌드 (현재 버전) |
+| `lookup.html`, `lookup_xlsx.js` | 기업 실적 조회 화면, 브라우저에서 엑셀을 만드는 코드 |
+| `companies/build.js` | SEC 자료를 받아 `app/data/`를 만드는 스크립트 |
+| `companies/extract.js` | 회사마다 다른 항목 이름을 맞추고 최근 3개 회계연도를 고르는 규칙 |
+| `companies/aliases.js` | 한글 회사 이름과 티커 목록 |
 | `build_app.py`, `app_template.html` | 대시보드 이전의 한 페이지 앱 (이전 버전) |
 
 ### `video/` 모션그래픽 영상
@@ -108,6 +148,7 @@ npx vercel build   # 결과: .vercel/output/static (app/과 같은 파일)
 
 ## 데이터 출처
 
+- SEC XBRL 재무 데이터 (기업 실적 조회)
 - SEC 424B4 투자설명서, 공모가 확정 FWP (2026-11-18)
 - Anthropic 뉴스룸, claude.com changelog
 - Yahoo Finance (주가, 시가총액: 전체 클래스 포함 추정, 원문 미대조)

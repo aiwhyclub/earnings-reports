@@ -1,0 +1,145 @@
+<style>
+.lk{font-size:17px;line-height:1.6}.lk h2{margin:0 0 6px}.lk .lead{font-size:19px;margin:0 0 20px;max-width:44em}
+.lk [hidden]{display:none!important}
+.lk .find{background:var(--y);color:#111;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px}
+.lk .find label{display:block;font-size:20px;font-weight:900;margin-bottom:10px}
+.lk .fbar{display:flex;gap:10px;align-items:stretch}.lk .box{position:relative;flex:1}
+.lk .box input{width:100%;height:60px;font-size:20px;font-weight:700;padding:0 18px;box-shadow:none}
+.lk .box input::placeholder{color:#6b6b6b;font-weight:500}
+.lk .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;font-size:18px;font-weight:900;border:3px solid #111;box-shadow:4px 4px 0 var(--ink);color:#111;background:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}
+.lk .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.lk .btn:active{transform:translate(4px,4px);box-shadow:none}
+.lk .btn.go{background:#111;color:#fff;box-shadow:none;min-height:60px;min-width:132px}.lk .btn.go:hover{background:#333;transform:none}
+.lk .btn.xl{background:var(--l)}
+.lk .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.lk .chips b{margin-right:4px}
+.lk .chips button{min-height:44px;font-size:16px;font-weight:700;padding:0 14px;border-width:2px;box-shadow:none}.lk .chips button:hover{background:#111;color:#fff}
+.lk ul.sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:0;list-style:none;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 #111;max-height:420px;overflow:auto}
+.lk ul.sug li{display:flex;align-items:center;gap:12px;padding:11px 16px;min-height:52px;cursor:pointer;border-bottom:1px solid #ddd}.lk ul.sug li:last-child{border:0}
+.lk ul.sug li.on,.lk ul.sug li:hover{background:var(--y)}.lk ul.sug li span{flex:1;font-weight:700}.lk ul.sug li small{display:block;font-size:14px;font-weight:500;color:#444}
+.lk .tk{font-size:14px;font-weight:900;border:2px solid #111;background:#fff;color:#111;padding:2px 8px;white-space:nowrap}
+.lk .msg{margin-top:22px;padding:20px 22px;background:var(--card);border:3px solid var(--ink)}.lk .msg h3{font-size:22px;margin-bottom:8px}.lk .msg p{margin:0 0 10px;max-width:46em}
+.lk .intro{display:grid;grid-template-columns:3fr 2fr;gap:22px;margin-top:28px}.lk ol.how{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.lk ol.how li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}.lk ol.how li::before{content:counter(s);font-size:22px;font-weight:900;width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--ink);background:var(--card)}
+.lk ol.how b{display:block;font-size:19px}.lk .ext{background:var(--v);color:#111;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 22px}.lk .ext h3{font-size:22px;margin-bottom:8px}.lk .ext p{margin:0 0 16px}
+.lk .rh{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin:34px 0 16px}.lk .rh h3{font-size:clamp(28px,4vw,40px);margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.lk .rh h3 .tk{font-size:18px;padding:3px 12px}.lk .rh p{margin:4px 0 0;color:var(--mut);font-size:16px}
+.lk .acts{display:flex;flex-wrap:wrap;gap:12px}
+.lk .say{background:var(--card);border:3px solid var(--ink);padding:18px 22px;font-size:clamp(18px,2.2vw,22px);line-height:1.65;font-weight:500;margin-bottom:22px}.lk .say b{font-weight:900}
+.lk .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.lk .mc{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+.lk .mc header{padding:14px 18px;border-bottom:3px solid var(--ink);color:#111}.lk .mc header b{font-size:22px;font-weight:900;display:block;line-height:1.3}.lk .mc header span{font-size:15px}
+.lk .mc .v{padding:16px 18px 0}.lk .num{font-size:clamp(26px,2.9vw,36px);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}.lk .won{font-size:18px;font-weight:700;color:var(--mut)}
+.lk .chg{display:inline-block;margin-top:10px;font-weight:900;font-size:16px;padding:4px 10px;border:2px solid #111;color:#111;background:var(--l)}.lk .chg.dn{background:#FFC2C9}.lk .chg.eq{background:#e9e9e9}
+.lk .mc svg{display:block;width:100%;height:auto;margin-top:auto;padding:12px 10px 10px}.lk svg text{fill:var(--ink);font-family:inherit}
+.lk .hund{margin-top:24px}.lk .hund h3,.lk .det h3,.lk .exs h3{font-size:24px;margin-bottom:4px}.lk .hund .row{display:grid;grid-template-columns:132px 1fr minmax(210px,auto);gap:14px;align-items:center;margin-top:12px}
+.lk .track{height:34px;border:3px solid var(--ink);background:light-dark(#fff,#111);position:relative}.lk .track i{position:absolute;inset:0 auto 0 0;background:var(--c);border-right:3px solid var(--ink)}.lk .track i.neg{background:repeating-linear-gradient(45deg,#FF6B9D 0 8px,#fff 8px 14px)}.lk .hund .row b{font-size:18px}
+.lk .det{margin-top:28px}.lk .det .unit{margin-bottom:8px;font-size:16px}.lk .det table{font-size:16px;font-variant-numeric:tabular-nums}.lk .det th,.lk .det td{padding:11px 12px;border-width:2px}.lk .det thead th{font-size:16px}.lk .det tbody th{background:transparent;color:var(--ink);text-align:left;font-size:17px;min-width:170px}.lk .det tbody th small{display:block;font-weight:500;font-size:14px;color:var(--mut);line-height:1.45}.lk .det td small{display:block;font-size:14px;color:var(--mut)}.lk .det td{white-space:nowrap}
+.lk .note{font-size:15px;color:var(--mut);margin:14px 0 0;padding-left:20px}.lk .note li{margin:4px 0}
+.lk .exs{margin-top:34px}.lk .exs .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-top:14px}.lk .exs .grid a{display:block;background:var(--card);border:3px solid var(--ink);padding:14px 16px;text-decoration:none;color:inherit;min-height:92px}.lk .exs .grid a:hover{background:var(--v);color:#111}.lk .exs .grid b{display:block;font-size:18px}.lk .exs .grid span{font-size:15px}
+.lk .foot{margin-top:26px;border-top:3px solid var(--ink);padding-top:16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+@media(max-width:1180px){.lk .three{grid-template-columns:1fr}.lk .mc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.lk .mc header{grid-column:1/-1}.lk .mc .v{padding-bottom:16px}.lk .mc svg{margin:0;align-self:end}}
+@media(max-width:820px){.lk .intro{grid-template-columns:1fr}.lk .hund .row{grid-template-columns:1fr;gap:4px;margin-top:18px}}
+@media(max-width:600px){.lk{font-size:16px}.lk .find{padding:16px}.lk .fbar{flex-direction:column}.lk .btn.go{width:100%}.lk .mc{display:flex}.lk .acts,.lk .acts .btn{width:100%}.lk .det table{font-size:14px;table-layout:fixed}.lk .det th,.lk .det td{padding:9px 6px}.lk .det thead th{font-size:14px}.lk .det thead th:first-child{width:29%}.lk .det tbody th{min-width:0;font-size:14px}.lk .det tbody th small{font-size:12.5px}.lk .det td{white-space:normal}.lk .det td small{font-size:12px}.lk .cu{display:none}.lk .rh h3{font-size:30px}}
+</style>
+<section class="view" id="lookup"><div class="w lk">
+<h2>미국 상장사 실적 조회</h2>
+<p class="lead">회사 이름이나 티커를 넣으면 최근 3년 실적을 차트로 보여 드리고, 엑셀로 내려받을 수 있습니다.</p>
+<form class="find" id="lkf" role="search" autocomplete="off">
+<label for="lkq">어떤 회사를 볼까요?</label>
+<div class="fbar"><div class="box"><input id="lkq" type="text" maxlength="60" placeholder="예: 애플, Tesla, NVDA" role="combobox" aria-expanded="false" aria-controls="lks" aria-autocomplete="list" enterkeyhint="search" spellcheck="false"><ul class="sug" id="lks" role="listbox" aria-label="찾은 회사" hidden></ul></div><button class="btn go" type="submit">실적 보기</button></div>
+<div class="chips" id="lkc"><b>많이 찾는 회사</b></div>
+</form>
+<div id="lko" aria-live="polite"></div>
+<div class="intro" id="lki">
+<ol class="how"><li><div><b>회사를 찾습니다</b>한글 이름, 영어 이름, 티커 모두 됩니다.</div></li><li><div><b>3년 실적을 봅니다</b>매출, 영업이익, 순이익이 늘었는지 줄었는지 한눈에 보입니다.</div></li><li><div><b>엑셀로 내려받습니다</b>계산식과 출처가 들어 있어 바로 고쳐 쓸 수 있습니다.</div></li></ol>
+<div class="ext"><h3>확장판: Anthropic IPO</h3><p>상장 과정, 공모 구조, 주가, 기업가치, 리스크, 영상까지 17개 화면으로 정리한 심층 결과입니다.</p><a class="btn" href="#home">확장판 열기</a></div>
+</div>
+</div></section>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CUR={USD:'달러',KRW:'원',JPY:'엔',EUR:'유로',TWD:'대만달러',CNY:'위안',GBP:'파운드',CAD:'캐나다달러'};
+const MET=[['revenue','매출','물건과 서비스를 판 돈 전체','p'],['operating','영업이익','매출에서 본업에 쓴 비용을 뺀 돈','y'],['net','순이익','이자와 세금까지 내고 마지막에 남은 돈','c'],
+['cashflow','영업현금흐름','본업에서 실제로 들어온 현금'],['research','연구개발비','새 기술과 제품을 만드는 데 쓴 돈'],['eps','주당순이익(EPS)','순이익을 주식 1주당으로 나눈 값']];
+// ---------- 숫자 읽기 쉽게 ----------
+const nf=(v,d)=>v.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d});
+function big(v){const a=Math.abs(v),s=v<0?'-':'';if(a>=1e12){const x=a/1e12;return s+nf(x,x>=100?0:x>=10?1:2)+'조'}if(a>=1e8){const x=a/1e8;return s+nf(x,x>=100?0:1)+'억'}if(a>=1e4)return s+nf(a/1e4,0)+'만';return s+nf(a,0)}
+const money=(v,c)=>`${big(v)} ${CUR[c]||c}`;
+const won=w=>{const a=Math.abs(w),s=w<0?'-':'';return a>=1e12?`${s}${nf(a/1e12,a>=1e15?0:1)}조 원`:a>=1e8?`${s}${nf(a/1e8,0)}억 원`:a>=1e6?`${s}${nf(a/1e4,0)}만 원`:`${s}${nf(a,0)}원`};
+const wonOf=(v,c)=>c=='USD'?won(v*FX):null;
+const both=(v,c)=>{const w=wonOf(v,c);return money(v,c)+(w?` (${w})`:'')};
+const eps=(v,c)=>c=='USD'?`${v.toFixed(2)}달러 (${won(v*FX)})`:`${nf(v,Number.isInteger(v)?0:2)}${CUR[c]||c}`;
+const ym=e=>`${e.slice(0,4)}년 ${+e.slice(5,7)}월`;
+// ---------- 회사 찾기 ----------
+let IDX=null,wait=null;
+const norm=s=>String(s||'').toLowerCase().replace(/[\s.,'’"&\-_/()]/g,''),core=n=>n.replace(/(inc|incorporated|corp|corporation|company|co|ltd|limited|plc|holdings?|group|pbc|nv|sa|new|de)+$/,'');
+const load=()=>wait||(wait=fetch('data/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{IDX=j;j.list=j.list.map((a,i)=>{const t=a[0].split(' '),ko=a[4]||[];return{t,name:a[1],cik:a[2],has:a[3]||t[0]=='ANT',ko:ko[0]||'',i,n:norm(a[1]),tn:t.map(norm),k:[...ko,...(ko[0]||'').split(/[()]/)].map(norm).filter(Boolean)}});return j}).catch(e=>{wait=null;throw e}));
+function search(q,lim=8){const k=norm(q);if(!k||!IDX)return[];const o=[];for(const c of IDX.list){let s=0;if(c.tn.includes(k))s=100;else if(c.k.includes(k))s=98;else if(c.n==k||core(c.n)==k)s=95;else if(c.k.some(x=>x.startsWith(k)))s=80;else if(k.length>1&&c.n.startsWith(k))s=70;else if(k.length>1&&c.tn.some(x=>x.startsWith(k)))s=55;else if(k.length>1&&c.k.some(x=>x.includes(k)))s=50;else if(k.length>2&&c.n.includes(k))s=40;if(s)o.push([s-(c.has?0:15),s,c])}o.sort((a,b)=>b[0]-a[0]||a[2].i-b[2].i);return o.slice(0,lim).map(x=>({...x[2],exact:x[1]>=95}))}
+const label=c=>c.ko||c.name;
+// ---------- 결과 가져오기 ----------
+async function getData(c){
+ if(c.t[0]=='ANT'){const I=D.IS,g=k=>I[k].slice(0,3).map(v=>v*1e6);return{c:'USD',ant:1,p:['2023','2024','2025'].map(y=>[y+'-01-01',y+'-12-31',null]),m:{revenue:g('매출(Revenue)'),operating:g('영업손실'),net:g('순손실'),cashflow:[null,null,null],research:[null,null,null],eps:[null,null,null]},t:{}}}
+ const r=await fetch(`data/c/${c.cik%100}.json`);if(!r.ok)throw 0;return(await r.json())[c.cik]||null}
+// ---------- 문장과 차트 ----------
+const last=a=>a[a.length-1],prev=a=>a[a.length-2];
+function change(a){const n=last(a),p=prev(a);if(n==null||p==null||a.length<2)return null;if(p>0&&n>=0){const r=(n/p-1)*100;return Math.abs(r)<.05?{c:'eq',s:'1년 전과 같음'}:{c:r>0?'up':'dn',s:`1년 전보다 ${nf(Math.abs(r),1)}% ${r>0?'늘었음 ▲':'줄었음 ▼'}`,r}}
+ if(p>0&&n<0)return{c:'dn',s:'이익에서 손실로 바뀜 ▼'};if(p<=0&&n>0)return{c:'up',s:'손실에서 이익으로 바뀜 ▲'};return n>p?{c:'up',s:'손실이 줄었음 ▲'}:n<p?{c:'dn',s:'손실이 커졌음 ▼'}:{c:'eq',s:'1년 전과 같음'}}
+function cols(k,d,color){const a=d.m[k],W=340,H=210,n=a.length,T=30,B=34,mx=Math.max(0,...a.filter(v=>v!=null)),mn=Math.min(0,...a.filter(v=>v!=null)),R=(mx-mn)||1,low=mn<0?20:0,ph=H-T-B-low,y=v=>T+(mx-v)/R*ph,gw=W/n,bw=Math.min(76,gw*.62);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(MET.find(m=>m[0]==k)[1])} ${d.p.map((p,i)=>ym(p[1])+' '+(a[i]==null?'자료 없음':money(a[i],d.c))).join(', ')}"><defs><pattern id="h_${k}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff"/><rect width="5" height="9" fill="var(--${color})"/></pattern></defs>`;
+ a.forEach((v,i)=>{const cx=gw*i+gw/2,e=i==n-1;s+=`<text x="${cx}" y="${H-9}" text-anchor="middle" font-size="15" font-weight="${e?900:700}">${d.p[i][1].slice(0,4)}.${d.p[i][1].slice(5,7)}</text>`;if(v==null){s+=`<text x="${cx}" y="${y(0)-8}" text-anchor="middle" font-size="14">없음</text>`;return}
+  const t=v>=0?y(v):y(0),h=Math.max(3,Math.abs(y(v)-y(0)));s+=`<g><title>${ym(d.p[i][1])} 마감: ${both(v,d.c)}</title><rect x="${cx-bw/2}" y="${t}" width="${bw}" height="${h}" fill="${v<0?`url(#h_${k})`:`var(--${color})`}" fill-opacity="${e||v<0?1:.5}" stroke="var(--ink)" stroke-width="3"/><text x="${cx}" y="${v>=0?t-8:t+h+17}" text-anchor="middle" font-size="16" font-weight="${e?900:700}">${big(v)}</text></g>`});
+ return s+`<line x1="6" x2="${W-6}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="3"/></svg>`}
+function say(c,d){const n=label(c).replace(/\(.*\)/,''),o=[],R=last(d.m.revenue),N=last(d.m.net),e=ym(last(d.p)[1]),ch=change(d.m.revenue);
+ if(R!=null)o.push(`${esc(n)}의 매출은 ${e}까지 1년 동안 <b>${both(R,d.c)}</b>입니다.`+(ch&&ch.r!=null?` 1년 전보다 <b>${nf(Math.abs(ch.r),1)}% ${ch.r>0?'늘었습니다':'줄었습니다'}</b>.`:''));
+ if(N!=null){if(R>0){const m=N/R*100;o.push(N>=0?`100원을 벌면 <b>${nf(m,1)}원</b>이 순이익으로 남았습니다.`:`100원을 벌 때 <b>${nf(-m,1)}원</b>의 손실이 났습니다.`)}else o.push(`${esc(n)}의 순${N>=0?'이익':'손실'}은 ${e}까지 1년 동안 <b>${both(Math.abs(N),d.c)}</b>입니다.`)}
+ if(d.ant){const f=-D.IS['전환사채·파생·SAFE 공정가치 변동'][2]*1e6;o.push(`순손실 가운데 <b>${both(f,'USD')}</b>, 약 ${nf(f/-N*100,0)}%는 현금이 나가지 않는 평가손실입니다.`)}
+ return o.join(' ')}
+function hundred(d){if(last(d.m.revenue)==null||!d.m.net.some(v=>v!=null))return'';return`<div class="hund b"><h3>100원을 벌면 얼마가 남을까요?</h3><div>매출을 100원으로 놓고 순이익만 남겨 본 그림입니다.</div>`+d.p.map((p,i)=>{const r=d.m.revenue[i],n=d.m.net[i];if(!(r>0)||n==null)return'';const m=n/r*100;return`<div class="row"><span>${ym(p[1])} 마감</span><div class="track"><i class="${m<0?'neg':''}" style="width:${Math.max(1,Math.min(100,Math.abs(m)))}%${Math.abs(m)>=100?';border-right:0':''}"></i></div><b>${m>=0?`${nf(m,1)}원 남음`:`${nf(-m,1)}원 손실`}</b></div>`}).join('')+'</div>'}
+const EXT=[['home','대시보드','핵심 숫자를 한 화면에'],['summary','핵심 요약','사실과 해석을 나눈 요약'],['timeline','상장 일정','설립부터 상장 후까지'],['finance','손익','매출과 비용의 변화'],['ipo','공모','공모가와 자금 구조'],['stock','주가','상장 후 종가 흐름'],['valuation','계산기','주가를 바꿔 기업가치 계산'],['models','모델','2026년 Claude 모델'],['features','기능 DB','기능 129건 검색'],['diagram','다이어그램','모델·제품·상장을 한 장에'],['risks','리스크','확인할 위험 6가지'],['slides','PPT 슬라이드','16장 보기'],['video','영상','3분 15초 설명 영상'],['excel','엑셀','분석 시트 7개'],['docs','문서','요약과 스토리보드'],['files','결과물','파일 전체 목록'],['sources','출처','공시와 데이터 출처']];
+function draw(c,d){const L=last(d.p)[1],old=(Date.parse(IDX.asOf)-Date.parse(L))/864e5>500,yrs=d.p.length;
+ const rows=MET.filter(m=>d.m[m[0]].some(v=>v!=null));
+ const notes=[];
+ if(d.c=='USD')notes.push(`원화는 모든 연도에 1달러 = ${FX.toLocaleString('ko-KR',{minimumFractionDigits:2})}원(2026-12-24)을 똑같이 적용했습니다.`);else if(d.c!='KRW')notes.push(`이 회사는 ${CUR[d.c]||d.c}로 보고합니다. 원화 환산은 달러로 보고하는 회사만 제공합니다.`);
+ if(d.c=='KRW')notes.push('미국 SEC에 낸 보고서 기준입니다. 한국 공시(DART)와 회계 표시 방식이 달라 영업이익 등이 다를 수 있습니다.');
+ if(d.ant)notes.push('상장 직후라 SEC 자동 데이터가 없어서, 투자설명서(424B4)에서 직접 정리한 값을 썼습니다. 2026년은 9월까지의 실적만 있어 확장판에 따로 있습니다.');
+ if(old)notes.push(`SEC 데이터에 ${ym(L)} 이후의 연간 실적이 아직 없습니다.`);if(yrs<3)notes.push(`SEC 데이터에 연간 실적이 ${yrs}년치만 있습니다.`);
+ if(last(d.m.operating)==null)notes.push('영업이익 항목을 따로 보고하지 않는 회사입니다. 은행, 보험, 에너지 회사가 그런 경우가 많습니다.');
+ if(last(d.m.revenue)==null)notes.push('매출 총액 항목을 찾을 수 없어 비워 두었습니다.');
+ if(d.w)notes.push('일부 연도의 순이익은 반올림되었거나 우선주 배당을 뺀 값일 수 있습니다. 정확한 값은 원문에서 확인하세요.');
+ const src=last(d.p)[2]?`https://www.sec.gov/Archives/edgar/data/${c.cik}/${last(d.p)[2].replace(/-/g,'')}/${last(d.p)[2]}-index.htm`:(d.ant?D.sec:`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.cik}&type=10-K`);
+ notes.push(`출처: <a href="${esc(src)}" target="_blank" rel="noopener">SEC 제출 문서</a> · 데이터 기준일 ${IDX.asOf} · 교육용이며 투자 권유가 아닙니다.`);
+ $('#lko').innerHTML=`<div class="rh"><div><h3>${esc(label(c))}<span class="tk">${esc(c.t[0])}</span></h3><p>${c.ko?esc(c.name)+' · ':''}최근 ${yrs}개 회계연도 (${ym(L)} 마감까지)</p></div><div class="acts"><button class="btn xl" id="lkx" type="button">엑셀 내려받기</button>${d.ant?'<a class="btn" style="background:var(--v)" href="#home">확장판 열기</a>':`<a class="btn" href="${esc(src)}" target="_blank" rel="noopener">SEC 원문 보기</a>`}</div></div>
+<div class="say">${say(c,d)}</div>
+<div class="three">${MET.slice(0,3).map(([k,t,x,col])=>{const v=last(d.m[k]),ch=change(d.m[k]);return`<article class="mc"><header style="background:var(--${col})"><b>${t}</b><span>${x}</span></header>${d.m[k].some(q=>q!=null)?`<div class="v"><div class="num">${v==null?'없음':money(v,d.c)}</div>${v!=null&&wonOf(v,d.c)?`<div class="won">(${wonOf(v,d.c)})</div>`:''}${ch?`<span class="chg ${ch.c}">${ch.s}</span>`:''}</div>${cols(k,d,col)}`:`<div class="v" style="padding-bottom:18px"><div class="num" style="font-size:24px">따로 보고하지 않음</div></div>`}</article>`}).join('')}</div>
+${hundred(d)}
+<div class="det"><h3>자세한 숫자</h3><div class="unit">단위: ${CUR[d.c]||d.c}${d.c=='USD'?', 괄호 안은 원화':''}</div><div class="scroll"><table><thead><tr><th>항목</th>${d.p.map(p=>`<th>${ym(p[1])}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,t,x])=>`<tr><th scope="row">${t}<small>${x}</small></th>${d.m[k].map(v=>v==null?'<td>없음</td>':k=='eps'?`<td class="${v<0?'neg':''}">${eps(v,d.c).replace(/ (\(.*\))$/,'<small>$1</small>')}</td>`:`<td class="${v<0?'neg':''}">${big(v)}<span class="cu"> ${CUR[d.c]||d.c}</span>${wonOf(v,d.c)?`<small>(${wonOf(v,d.c)})</small>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+<ul class="note">${notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+${d.ant?`<div class="exs"><h3>확장판 결과: Anthropic IPO</h3><div>기본 결과보다 깊이 정리한 화면 17개입니다. 보고 싶은 화면을 누르세요.</div><div class="grid">${EXT.map(e=>`<a href="#${e[0]}"><b>${e[1]}</b><span>${e[2]}</span></a>`).join('')}</div></div>`:`<div class="foot"><span>상장 과정, 주가, 기업가치까지 다루는 <b>확장판</b>은 지금 Anthropic만 있습니다.</span><a class="btn" href="#lookup?t=ANT">Anthropic 확장판 보기</a></div>`}`;
+ $('#lkx').onclick=()=>saveXlsx(c,d,src);document.title=`${label(c)} 3개년 실적`}
+function msg(h,p,list){$('#lko').innerHTML=`<div class="msg"><h3>${h}</h3>${p}${list&&list.length?`<div class="chips">${list.map(c=>`<button type="button" class="btn" data-t="${esc(c.t[0])}">${esc(label(c))} · ${esc(c.t[0])}</button>`).join('')}</div>`:''}</div>`}
+let turn=0;
+async function show(t){const me=++turn;$('#lki').hidden=true;$('#lko').innerHTML='<div class="msg"><h3>실적을 불러오는 중입니다</h3></div>';
+ try{await load();const c=IDX.list.find(x=>x.t.includes(t));if(!c)return $('#lkq').value=t,msg('회사를 찾지 못했습니다',`<p>‘${esc(t)}’ 티커가 목록에 없습니다. 회사 이름으로 다시 찾아 보세요.</p>`);
+  $('#lkq').value=label(c);const d=c.has?await getData(c):null;if(me!=turn)return;
+  if(!d)return msg(`${esc(label(c))}의 연간 실적이 아직 없습니다`,`<p>SEC 데이터에 이 회사의 1년치 실적이 없습니다. 최근에 상장해 연간 보고서를 아직 내지 않았거나, 펀드처럼 매출을 보고하지 않는 곳일 수 있습니다.</p><p><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.cik}" target="_blank" rel="noopener">SEC에 낸 문서 직접 보기</a></p>`);
+  draw(c,d);if(innerWidth<900||scrollY>200)$('#lko').scrollIntoView({block:'start'})
+ }catch(e){if(me==turn)msg('자료를 불러오지 못했습니다','<p>인터넷 연결을 확인하고 다시 눌러 주세요.</p>')}}
+// ---------- 입력 ----------
+const Q=$('#lkq'),S=$('#lks');let act=-1,cur=[];
+const close=()=>{S.hidden=true;act=-1;Q.setAttribute('aria-expanded','false');Q.removeAttribute('aria-activedescendant')};
+const pick=c=>{close();Q.blur();const h=`#lookup?t=${encodeURIComponent(c.t[0])}`;if(location.hash==h)show(c.t[0]);else location.hash=h};
+function sug(){cur=search(Q.value);act=-1;if(!cur.length)return close();S.innerHTML=cur.map((c,i)=>`<li role="option" id="lk${i}" data-i="${i}"><span>${esc(label(c))}${c.ko?`<small>${esc(c.name)}</small>`:''}${c.has?'':'<small>연간 실적 없음</small>'}</span><i class="tk" style="font-style:normal">${esc(c.t[0])}</i></li>`).join('');S.hidden=false;Q.setAttribute('aria-expanded','true')}
+Q.addEventListener('focus',()=>{load().catch(()=>{});Q.select()});
+Q.addEventListener('input',()=>load().then(sug).catch(()=>{}));
+Q.addEventListener('keydown',e=>{if(e.key=='Escape')return close();if((e.key=='ArrowDown'||e.key=='ArrowUp')&&!S.hidden){e.preventDefault();act=(act+(e.key=='ArrowDown'?1:-1)+cur.length)%cur.length;[...S.children].forEach((l,i)=>{l.classList.toggle('on',i==act);l.setAttribute('aria-selected',i==act)});S.children[act].scrollIntoView({block:'nearest'});Q.setAttribute('aria-activedescendant','lk'+act)}});
+S.addEventListener('mousedown',e=>{e.preventDefault();const l=e.target.closest('li');if(l)pick(cur[+l.dataset.i])});
+document.addEventListener('click',e=>{if(!e.target.closest('.lk .box'))close()});
+$('#lkf').addEventListener('submit',async e=>{e.preventDefault();if(act>=0)return pick(cur[act]);const q=Q.value.trim();if(!q){Q.focus();return}
+ try{await load()}catch(_){return msg('자료를 불러오지 못했습니다','<p>인터넷 연결을 확인하고 다시 눌러 주세요.</p>')}
+ const r=search(q,6);close();if(r[0]&&(r[0].exact||r.length==1))return pick(r[0]);$('#lki').hidden=true;
+ if(r.length)return msg('이 중에 찾는 회사가 있나요?',`<p>‘${esc(q)}’(으)로 찾은 회사입니다.</p>`,r);
+ msg('회사를 찾지 못했습니다',`<p>‘${esc(q)}’에 맞는 회사가 없습니다. 철자를 확인하거나 영어 이름, 티커로 찾아 보세요.</p><p>미국 증권거래위원회(SEC)에 보고하는 회사만 나옵니다. 삼성전자, 네이버처럼 미국에 상장하지 않은 회사는 나오지 않습니다.</p>`)});
+$('#lkc').insertAdjacentHTML('beforeend',[['AAPL','애플'],['NVDA','엔비디아'],['TSLA','테슬라'],['MSFT','마이크로소프트'],['CPNG','쿠팡'],['ANT','앤트로픽(확장판)']].map(([t,n])=>`<button type="button" data-t="${t}">${n}</button>`).join(''));
+document.querySelector('.lk').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)pick({t:[b.dataset.t]})});
+window.lookupRoute=q=>{const t=new URLSearchParams(q||'').get('t');if(t&&/^[A-Za-z0-9.\-]{1,12}$/.test(t))show(t.toUpperCase());else{turn++;$('#lko').innerHTML='';$('#lki').hidden=false;Q.value='';document.title='미국 상장사 실적 조회'}};
+/*XLSX*/
+window.__lk={search,load,xlsx:(c,d,s)=>buildXlsx(c,d,s),get:getData};
+})();
+</script>
