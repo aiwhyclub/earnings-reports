@@ -1,25 +1,25 @@
 # anthropic-ipo
 
 Anthropic(ANT) 나스닥 상장 분석과 Claude 2026 기능 종합 프로젝트의 소스와 결과물입니다.
-기준일은 2026-12-11 종가입니다. 교육용 분석이며 투자 권유가 아닙니다.
+기준일은 2026-12-25입니다(미국·한국 휴장이라 최종 거래일 2026-12-24 종가 사용). 교육용 분석이며 투자 권유가 아닙니다.
 
 ## 결과물 (`outputs/`)
 
 | 파일 | 내용 |
 |---|---|
-| `Anthropic_IPO_분석.xlsx` | 엑셀 7개 시트, 수식 212개 (손익, 지표, 공모·밸류, 주가, 기능 DB 108건, 출처) |
+| `Anthropic_IPO_분석.xlsx` | 엑셀 7개 시트, 수식 244개 (손익, 지표, 공모·밸류, 주가, 기능 DB 129건, 출처) |
 | `Anthropic_IPO_리포트.pptx` / `.pdf` | 네오브루탈리즘 PPT 16장 |
 | `PPT_템플릿_네오브루탈.zip` | 다이나믹 템플릿 (`deck_spec.json` + `render_deck.js`) |
 | `Anthropic_IPO_인터랙티브.html` | 6탭 인터랙티브 HTML 리포트 |
 | `Claude2026_3트랙_다이어그램.svg` | 모델 · 제품·플랫폼 · 자본시장 3트랙 다이어그램 |
 | `Anthropic_IPO_핵심요약.md` | 핵심 요약 |
 | `Anthropic_IPO_영상스토리보드.md` | 처음 기획한 10장면 스토리보드 |
-| `Anthropic_IPO_모션그래픽_v2.mp4` | 최종 영상: 16:9, 3분 12초, OmniVoice 나레이션 1.3배속, 숫자 자막 |
+| `Anthropic_IPO_모션그래픽_v3.mp4` | 최종 영상(기준일 2026-12-25): 16:9, 3분 15초, OmniVoice 나레이션 1.3배속, 숫자 자막 |
 
 ## 대시보드 앱 (`app/`)
 
 `app/index.html`은 위 결과물 전체를 17개 화면으로 보여 주는 대시보드입니다.
-달러 금액에는 원화를 함께 표시합니다(1,319.60원/USD, 서울외국환중개 매매기준율 2026-12-11).
+달러 금액에는 원화를 함께 표시합니다(1,338.20원/USD, 서울외국환중개 매매기준율 2026-12-24).
 `index.html`이 같은 폴더의 영상·슬라이드 이미지·다이어그램을 상대 경로로 읽으므로, 폴더째 정적 서버로 엽니다.
 
 ```bash
@@ -34,7 +34,7 @@ cd app && python3 -m http.server 8765
 | 파일 | 역할 |
 |---|---|
 | `data.py` | SEC 424B4 손익, 공모 조건, 비공개 투자, 주가, Yahoo 시가총액 |
-| `features.py` | 2026 기능 108건 (날짜, 분류, 기능, 단계, 출처) |
+| `features.py` | 2026 기능 129건 (날짜, 분류, 기능, 단계, 출처) |
 | `krw.py`, `krw_inject.html` | 달러 → 원화 변환 (Python / 브라우저) |
 | `build_xlsx.py` | 엑셀 생성 (openpyxl, 이후 LibreOffice로 재계산) |
 | `deck_spec.json`, `render_deck.js` | PPT 생성 (pptxgenjs) |
@@ -52,6 +52,7 @@ cd app && python3 -m http.server 8765
 | `engine.py`, `scenes.py`, `render.py` | PIL로 프레임을 그려 ffmpeg으로 장면별 mp4 인코딩 |
 | `tts_mimic3.py`, `durs_v1.json` | v1 나레이션 (sherpa-onnx, mimic3 KSS) |
 | `omnivoice/`, `post_v2.sh`, `durs_v2.json` | v2 나레이션 (OmniVoice, k2-fsa) 생성 → 1.3배속 → 재렌더링 → 합치기 |
+| `omnivoice/gen_v3.py`, `post_v3.sh`, `durs_v3.json` | v3(기준일 12/25): 숫자가 바뀐 6장면만 다시 생성하고 전체 재렌더링 |
 
 ## 다시 실행할 때 주의
 

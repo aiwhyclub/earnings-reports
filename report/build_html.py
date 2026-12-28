@@ -25,7 +25,7 @@ label{font-weight:700}input[type=range]{width:100%;accent-color:#111}select,inpu
 .panel[hidden]{display:none}
 </style></head><body><div class="wrap">
 <div class="nb" style="background:var(--y)"><h1>Anthropic(ANT) 상장 분석 · Claude 2026</h1>
-<div>기준일 2026-12-11 종가 · 재무: SEC 424B4 요약 손익표(USD 백만) · 주가: Yahoo Finance · 기능: Anthropic 뉴스룸 + claude.com changelog</div>
+<div>기준일 2026-12-25 (미국 휴장, 12/24 종가) · 재무: SEC 424B4 요약 손익표(USD 백만) · 주가: Yahoo Finance · 기능: Anthropic 뉴스룸 + claude.com changelog</div>
 <div class="muted">교육용 분석이며 투자 권유가 아닙니다.</div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" aria-selected="true" data-t="sum">요약</button><button class="tab" role="tab" aria-selected="false" data-t="fin">재무</button>
@@ -36,8 +36,8 @@ label{font-weight:700}input[type=range]{width:100%;accent-color:#111}select,inpu
 <div class="kpi" style="background:var(--y)"><b>$33.2B</b><span>2026년 1~9월 매출 · 전년 동기 대비 +1,206%</span></div>
 <div class="kpi" style="background:var(--l)"><b>+12%</b><span>9M 조정영업이익률 (GAAP -4%)</span></div>
 <div class="kpi" style="background:var(--p)"><b>-$104.0B</b><span>9M 순손실 · 90.7%가 공정가치 변동(비현금)</span></div>
-<div class="kpi" style="background:var(--c)"><b>$121.64</b><span>12/11 종가 · 공모가 $83 대비 +46.6%</span></div>
-<div class="kpi" style="background:var(--v)"><b>108건</b><span>2026년 주요·핵심 기능 (모델 발표 12회·15개)</span></div>
+<div class="kpi" style="background:var(--c)"><b>$157.05</b><span>12/24 종가 · 공모가 $83 대비 +89.2%</span></div>
+<div class="kpi" style="background:var(--v)"><b>129건</b><span>2026년 주요·핵심 기능 (모델 발표 13회·17개)</span></div>
 <div class="kpi" style="background:var(--o)"><b>$93.5B</b><span>공모 총액(추가배정 옵션 전량 포함)</span></div></div></section>
 
 <section class="panel" id="fin" hidden><div class="nb"><h2>재무 지표 전환</h2>
@@ -55,10 +55,10 @@ label{font-weight:700}input[type=range]{width:100%;accent-color:#111}select,inpu
 <div class="muted">changelog 공개 범위는 2026-04-23부터이며, 1~4월은 Anthropic 뉴스룸 발표로 보완했습니다(N=뉴스룸, C=changelog).</div></div></section>
 
 <section class="panel" id="val" hidden><div class="nb"><h2>밸류에이션 계산기</h2>
-<label for="pS">주가: <span id="pV"></span></label><input type="range" id="pS" min="60" max="200" step="0.5">
+<label for="pS">주가: <span id="pV"></span></label><input type="range" id="pS" min="60" max="200" step="0.01">
 <div class="row" style="margin-top:12px"><label for="bS">매출 기준</label><select id="bS"><option value="ttm">TTM 매출 $35.3B</option><option value="q3">3분기 매출×4 $68.0B (단순 연환산)</option></select></div>
 <div class="grid" id="valOut"></div>
-<div class="muted">주식 수 가정: Yahoo 시가총액 ÷ 12/11 종가로 역산한 약 133.7억 주(전체 클래스 포함 추정, 원문 미대조). 실제 희석주식수와 다를 수 있습니다.</div></div></section>
+<div class="muted">주식 수 가정: Yahoo 시가총액 ÷ 12/24 종가로 역산한 약 133.7억 주(전체 클래스 포함 추정, 원문 미대조). 실제 희석주식수와 다를 수 있습니다.</div></div></section>
 
 <section class="panel" id="dia" hidden><div class="nb"><h2>기능이 매출이 되는 구조 (분석자 해석)</h2>
 <svg viewBox="0 0 900 430" width="100%" role="img" aria-label="플라이휠 다이어그램" id="fly"></svg>
@@ -116,7 +116,7 @@ function renderV(){const p=+$("#pS").value,base=$("#bS").value==="ttm"?D.ttm:D.q
  $("#valOut").innerHTML=cards.map(c=>`<div class="kpi" style="background:${c[2]}"><b>${c[1]}</b><span>${c[0]}</span></div>`).join("");}
 $("#pS").oninput=renderV;$("#bS").onchange=renderV;renderV();
 // 다이어그램
-(function(){const svg=$("#fly"),cx=450,cy=215,rx=320,ry=160,n=[["프런티어 모델","연 12회 발표","#FFD23F"],["제품 표면 확장","Claude Code·Cowork·Tag","#FF6B9D"],["엔터프라이즈 도입","10만$+ 고객 11,900+","#4CC9F0"],["매출 성장","9M +1,206%","#B8F35A"],["컴퓨트 투자","9M $18.8B","#A78BFA"]];
+(function(){const svg=$("#fly"),cx=450,cy=215,rx=320,ry=160,n=[["프런티어 모델","연 13회 발표","#FFD23F"],["제품 표면 확장","Claude Code·Cowork·Tag","#FF6B9D"],["엔터프라이즈 도입","10만$+ 고객 11,900+","#4CC9F0"],["매출 성장","9M +1,206%","#B8F35A"],["컴퓨트 투자","9M $18.8B","#A78BFA"]];
  const P=n.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n.length;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)];});
  el("defs",{},svg).innerHTML='<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>';
  P.forEach((p,i)=>{const q=P[(i+1)%P.length],a=[p[0]+(q[0]-p[0])*.32,p[1]+(q[1]-p[1])*.32],b=[p[0]+(q[0]-p[0])*.68,p[1]+(q[1]-p[1])*.68];

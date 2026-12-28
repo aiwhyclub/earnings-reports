@@ -1,5 +1,5 @@
 import re
-FX=1319.60
+FX=1338.20
 def won(w):
     a=abs(w); s='-' if w<0 else ''
     if a>=1e12:
@@ -11,7 +11,7 @@ def won(w):
 krw=lambda usd: won(usd*FX)
 U={'T':1e12,'B':1e9,'M':1e6,'K':1e3}; HU={'조':1e12,'억':1e8,'천만':1e7,'백만':1e6,'만':1e4,'천':1e3}
 NUM=r'(\d+(?:,\d{3})*(?:\.\d+)?)'; DONE=r'(?!\s?\([-\d,.~]+(?:조|억)?\s?원\))'
-RX=re.compile(r'(-?)\$'+NUM+r'(?:~'+NUM+r')?([TBMK])?(\+)?(?![\d.~TBMK+]|,\d)'+DONE)
+RX=re.compile(r'(-?)\$'+NUM+r'(?:~'+NUM+r')?([TBMK])?(\+)?(?![\d~TBMK+]|[.,]\d)'+DONE)
 RH=re.compile(NUM+r'\s?(조|억|천만|백만|만|천)?\s?달러'+DONE)
 n=lambda s: float(s.replace(',',''))
 def _rx(m):

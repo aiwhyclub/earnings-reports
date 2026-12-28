@@ -1,13 +1,13 @@
 <style>.big .kw{display:block;font-size:.42em;line-height:1.2;margin-top:4px;font-weight:700}</style>
 <script>
 (function(){
-const FX=1319.60;window.FX=FX;
+const FX=1338.20;window.FX=FX;
 const won=w=>{const a=Math.abs(w),s=w<0?'-':'';let t;if(a>=1e12){const v=a/1e12;t=v.toLocaleString('ko-KR',{maximumFractionDigits:v>=1000?0:1})+'조 원'}else if(a>=1e8){const v=a/1e8;t=v.toLocaleString('ko-KR',{maximumFractionDigits:v>=100?0:1})+'억 원'}else t=Math.round(a).toLocaleString('ko-KR')+'원';return s+t};
 const krw=usd=>won(usd*FX);window.won=won;window.krw=krw;
 const U={T:1e12,B:1e9,M:1e6,K:1e3},HU={'조':1e12,'억':1e8,'천만':1e7,'백만':1e6,'만':1e4,'천':1e3};
 const num=s=>parseFloat(s.replace(/,/g,''));
 const DONE='(?!\\s?\\([-\\d,.~]+(?:조|억)?\\s?원\\))';
-const RX=new RegExp('(-?)\\$(\\d+(?:,\\d{3})*(?:\\.\\d+)?)(?:~(\\d+(?:,\\d{3})*(?:\\.\\d+)?))?([TBMK])?(\\+)?(?![\\d.~TBMK+]|,\\d)'+DONE,'g');
+const RX=new RegExp('(-?)\\$(\\d+(?:,\\d{3})*(?:\\.\\d+)?)(?:~(\\d+(?:,\\d{3})*(?:\\.\\d+)?))?([TBMK])?(\\+)?(?![\\d~TBMK+]|[.,]\\d)'+DONE,'g');
 const RH=new RegExp('(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s?(조|억|천만|백만|만|천)?\\s?달러'+DONE,'g');
 function conv(t){
  t=t.replace(RX,(m,neg,a,b,u)=>{const k=U[u]||1,sg=neg?-1:1;const w1=krw(sg*num(a)*k);if(b!==undefined){const w2=krw(sg*num(b)*k);const unit=w1.replace(/^[-\d,.]+/,'');const u2=w2.replace(/^[-\d,.]+/,'');return `${m} (${unit==u2?w1.slice(0,w1.length-unit.length)+'~'+w2:w1+'~'+w2})`}return `${m} (${w1})`});

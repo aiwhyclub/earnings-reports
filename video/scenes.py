@@ -3,8 +3,8 @@ from captions import DISP
 LEAD=0.5
 SRC={"cover":"SEC 공시 · Yahoo Finance · Anthropic 뉴스룸 · claude.com changelog","kpis":"SEC 424B4 요약 손익표 · Yahoo Finance","timeline":"Anthropic 뉴스룸 · SEC FWP · Quartz(희망가)",
 "offer":"SEC 공모가 확정 FWP(2026-11-18)","revenue":"SEC 424B4 요약 손익표(USD mm)","compute":"SEC 424B4 요약 손익표","netloss":"SEC 424B4 요약 손익표","margin":"SEC 424B4 Non-GAAP 표(회사 기준)",
-"customers":"SEC 424B4 투자설명서 요약","models":"Anthropic 뉴스룸 · claude.com changelog","features":"기능DB 108건(뉴스룸 + changelog, 2026-04-23~)","flywheel":"SEC 424B4 · 연결 구조는 분석자 해석",
-"price":"Yahoo Finance 일봉","valuation":"Yahoo Finance(시가총액, 원문 미대조) · SEC 424B4","risks":"SEC 424B4 · 뉴스룸 · 언론 보도(보호예수·지수 편입)","closing":"교육용 분석 · 투자 권유 아님"}
+"customers":"SEC 424B4 투자설명서 요약","models":"Anthropic 뉴스룸 · claude.com changelog","features":"기능DB 129건(뉴스룸 + changelog, 2026-04-23~12-22)","flywheel":"SEC 424B4 · 연결 구조는 분석자 해석",
+"price":"Yahoo Finance 일봉(2026-11-19~12-24)","valuation":"Yahoo Finance(시가총액, 원문 미대조) · SEC 424B4","risks":"SEC 424B4 · 뉴스룸 · Nasdaq(지수 편입) · 언론 보도(보호예수)","closing":"교육용 분석 · 투자 권유 아님"}
 CHIP={"cover":"INTRO","kpis":"SUMMARY","timeline":"TIMELINE","offer":"IPO","revenue":"REVENUE","compute":"COST","netloss":"NET LOSS","margin":"MARGIN","customers":"CUSTOMERS","models":"MODELS","features":"FEATURES","flywheel":"FLYWHEEL","price":"STOCK","valuation":"VALUATION","risks":"RISKS","closing":"WRAP-UP"}
 def chunks(s):
     parts=re.split(r'(?<=[.,])\s+',s); out=[]
@@ -41,18 +41,18 @@ def s_cover(d,t,D):
     if q>0:
         y=640-(1-eout(q))*-0+(1-eback(q))*-200
         box(d,1360,y,360,200,"c",sh=14); text(d,(1540,y+65),"ANT",64,"k",anchor="mm"); text(d,(1540,y+140),"NASDAQ",36,"k",anchor="mm")
-    popbox(d,t,2.0,110,690,520,90,"p",[("IPO REPORT · 2026.12.12",32,"k")])
+    popbox(d,t,2.0,110,690,700,90,"p",[("IPO REPORT · 기준일 2026.12.25",32,"k")])
     popbox(d,t,2.6,110,810,700,70,"w",[("교육용 분석 · 투자 권유 아님",26,"b")],sh=8)
 def s_kpis(d,t,D):
-    title(d,t,"핵심 요약","2026년 1~9월 실적과 12/11 종가")
-    cards=[(33.2,1,"$","B","2026년 1~9월 매출","전년 동기 대비 +1,206%","y"),(12,0,"+","%","9M 조정영업이익률","GAAP 영업이익률 -4%","l"),(121.64,2,"$","","12/11 종가","공모가 $83 대비 +46.6%","p")]
+    title(d,t,"핵심 요약","2026년 1~9월 실적과 12/24 종가 (기준일 12/25)")
+    cards=[(33.2,1,"$","B","2026년 1~9월 매출","전년 동기 대비 +1,206%","y"),(12,0,"+","%","9M 조정영업이익률","GAAP 영업이익률 -4%","l"),(157.05,2,"$","","12/24 종가","공모가 $83 대비 +89.2%","p")]
     for i,(v,dec,pre,suf,l1,l2,col) in enumerate(cards):
         t0=0.8+i*0.9; x=70+i*600
         if popbox(d,t,t0,x,220,560,330,col):
             if prog(t,t0,0.45)>0.6:
                 text(d,(x+34,250),fmt_count(v,prog(t,t0+0.2,1.4),dec,pre,suf),84,"k")
                 text(d,(x+36,380),l1,32,"k"); text(d,(x+36,440),l2,26,"b")
-    items=["매출이 컴퓨트 비용을 처음 넘음: +$14.4B","순손실 $104.0B 중 $94.3B는 공정가치 변동(비현금)","2026 주요 기능 108건 · 모델 발표 12회(15개 모델)"]
+    items=["매출이 컴퓨트 비용을 처음 넘음: +$14.4B","순손실 $104.0B 중 $94.3B는 공정가치 변동(비현금)","2026 주요 기능 129건 · 모델 발표 13회(17개 모델)"]
     for i,s in enumerate(items):
         popbox(d,t,4.0+i*0.8,70,600+i*95,1700,78,"w",[("■  "+s,30,"b")],sh=8)
 def s_timeline(d,t,D):
@@ -148,18 +148,18 @@ def s_customers(d,t,D):
                 s={"+":s+"+","약":"약 "+s,"%":"약 "+s+"%","M":"$"+s+"M+","B":"$"+s+"B"}[suf]
                 text(d,(x+30,y+60),s,70,"k"); text(d,(x+32,y+190),lab.replace(" $","").replace(" 약",""),28,"b")
 def s_models(d,t,D):
-    title(d,t,"2026 모델: 발표 12회, 모델 15개","출시일 기준 · 분홍=프런티어급")
-    ms=[("02.05","Opus 4.6"),("02.17","Sonnet 4.6"),("04.16","Opus 4.7"),("05.28","Opus 4.8"),("06.09","Fable 5 · Mythos 5"),("06.30","Sonnet 5"),("07.24","Opus 5"),("09.01","Fable 5.1 · Mythos 5.1"),("09.22","Opus 5.5"),("09.28","Sonnet 5.5"),("10.07","Haiku 5.5"),("11.09","Fable 5.2 · Mythos 5.2")]
+    title(d,t,"2026 모델: 발표 13회, 모델 17개","출시일 기준 · 분홍=프런티어급")
+    ms=[("02.05","Opus 4.6"),("02.17","Sonnet 4.6"),("04.16","Opus 4.7"),("05.28","Opus 4.8"),("06.09","Fable 5 · Mythos 5"),("06.30","Sonnet 5"),("07.24","Opus 5"),("09.01","Fable 5.1 · Mythos 5.1"),("09.22","Opus 5.5"),("09.28","Sonnet 5.5"),("10.07","Haiku 5.5"),("11.09","Fable 5.2 · Mythos 5.2"),("12.21","Opus 5.6 · Sonnet 5.6")]
     for i,(dt,nm) in enumerate(ms):
-        x=70+(i%4)*450; y=210+(i//4)*200; col="p" if any(k in nm for k in("Fable","Mythos","Opus 5")) else ("c" if "Sonnet" in nm else ("l" if "Haiku" in nm else "y"))
-        popbox(d,t,0.5+i*0.45,x,y,420,165,col,[(dt,26,"k"),(nm,32,"k")],sh=10)
+        x=70+(i%4)*450; y=205+(i//4)*152; col="p" if any(k in nm for k in("Fable","Mythos","Opus 5")) else ("c" if "Sonnet" in nm else ("l" if "Haiku" in nm else "y"))
+        popbox(d,t,0.5+i*0.42,x,y,420,128,col,[(dt,24,"k"),(nm,30,"k")],sh=10)
     popbox(d,t,6.6,70,820,1780,70,"w",[("6/12 미 정부 지시로 Fable 5·Mythos 5 접근 중단 → 6/30 Fable 5 재배포 (18일)",28,"k")],sh=8)
 def s_features(d,t,D):
-    title(d,t,"2026 기능 지도: 108건","분류별 건수 · 주요·핵심 기능 선별본")
-    cats=[("Claude 앱",39),("플랫폼·API",18),("모델",13),("Claude Code·개발",10),("산업 솔루션",9),("보안",6),("엔터프라이즈·관리",5),("기업·조직",3),("안전·정책",3),("생태계",2)]
+    title(d,t,"2026 기능 지도: 129건","분류별 건수 · 주요·핵심 기능 선별본")
+    cats=[("Claude 앱",46),("플랫폼·API",21),("모델",14),("Claude Code·개발",11),("산업 솔루션",10),("보안",8),("엔터프라이즈·관리",7),("안전·정책",5),("생태계",4),("기업·조직",3)]
     box(d,70,210,880,670,"w",sh=12)
     for i,(nm,v) in enumerate(cats):
-        y=240+i*62; p=eout(prog(t,0.5+i*0.25,0.7)); w=v/39*480*p
+        y=240+i*62; p=eout(prog(t,0.5+i*0.25,0.7)); w=v/46*480*p
         text(d,(100,y+8),nm,24,"k")
         if p>0: d.rectangle([380,y+4,380+w,y+44],fill=C["p"],outline=INK,width=3); text(d,(390+w,y+6),str(int(v*p)),26,"k")
     hl=[("Cowork·채팅 통합(9/16) → 통합 Claude 정식(10/23)","y"),("Docs·Slides·Design 정식(10/8), Data·Sheets(11/10)","c"),("Claude Code: Auto 모드 기본(8/7), Code Review 정식(10/15)","l"),("Claude Tag·Duet·Meetings — 협업형 제품 확장","v")]
@@ -167,7 +167,7 @@ def s_features(d,t,D):
 def s_flywheel(d,t,D):
     title(d,t,"기능은 어떻게 매출이 되나","분석자 해석 · 숫자는 SEC 공시값")
     cx,cy,rx,ry=760,540,520,270
-    nodes=[("프런티어 모델","연 12회 발표","y"),("제품 표면 확장","Code·Cowork·Tag","p"),("엔터프라이즈 도입","10만$+ 고객 11,900+","c"),("매출 성장","9M +1,206%","l"),("컴퓨트 투자","9M $18.8B","v")]
+    nodes=[("프런티어 모델","연 13회 발표","y"),("제품 표면 확장","Code·Cowork·Tag","p"),("엔터프라이즈 도입","10만$+ 고객 11,900+","c"),("매출 성장","9M +1,206%","l"),("컴퓨트 투자","9M $18.8B","v")]
     P=[(cx+rx*math.cos(-math.pi/2+i*2*math.pi/5),cy+ry*math.sin(-math.pi/2+i*2*math.pi/5)) for i in range(5)]
     for i in range(5):
         a,b=P[i],P[(i+1)%5]; p=eout(prog(t,1.0+i*1.0,0.7))
@@ -180,26 +180,27 @@ def s_flywheel(d,t,D):
         popbox(d,t,0.4+i*1.0,P[i][0]-170,P[i][1]-70,340,140,c,[(a,30,"k"),(b,24,"b")],sh=10)
     popbox(d,t,5.6,1470,380,400,300,"w",[("NRR 약 900%",44,"k"),("기존 고객이 1년 새 약 9배 사용",26,"b")])
 def s_price(d,t,D):
-    title(d,t,"상장 후 주가: 공모가 아래로 갔다가 반등","ANT 종가(USD) · 점선 = 공모가 $83")
+    title(d,t,"상장 후 주가: 공모가 아래로 갔다가 +89%까지","ANT 종가(USD) · 점선 = 공모가 $83")
     box(d,70,210,1130,650,"w",sh=12)
-    px=[97.17,88.91,87.64,81.91,82.79,91.88,106.45,110.76,111.78,121.04,126.0,115.68,116.8,118.47,116.2,121.64]
-    ds=["11/19","11/20","11/23","11/24","11/25","11/27","11/30","12/01","12/02","12/03","12/04","12/07","12/08","12/09","12/10","12/11"]
-    X=lambda i:180+i*(980/15); Y=lambda v:800-(v-60)/(140-60)*520
-    for v in range(60,141,20): d.line([140,Y(v),1170,Y(v)],fill=(225,225,225),width=2); text(d,(130,Y(v)),str(v),22,"r",anchor="rm")
+    import sys; sys.path.insert(0,"/home/claude/ant"); from data import PRICES
+    px=[p[2] for p in PRICES]
+    ds=[p[0][5:].replace("-","/") for p in PRICES]
+    N=len(px)-1; X=lambda i:180+i*(980/N); Y=lambda v:800-(v-60)/(170-60)*520
+    for v in range(60,171,20): d.line([140,Y(v),1170,Y(v)],fill=(225,225,225),width=2); text(d,(130,Y(v)),str(v),22,"r",anchor="rm")
     for xx in range(140,1170,40): d.line([xx,Y(83),xx+22,Y(83)],fill=INK,width=5)
-    p=prog(t,0.6,4.0); up=p*15; pts=[]
-    for i in range(16):
+    p=prog(t,0.6,4.0); up=p*N; pts=[]
+    for i in range(N+1):
         if i<=up: pts.append((X(i),Y(px[i])))
         elif i-1<up: f=up-(i-1); pts.append((X(i-1)+(X(i)-X(i-1))*f,Y(px[i-1])+(Y(px[i])-Y(px[i-1]))*f)); break
     if len(pts)>1: d.line(pts,fill=C["p"],width=10,joint="curve")
-    for i in range(16):
+    for i in range(N+1):
         if i<=up: d.rectangle([X(i)-9,Y(px[i])-9,X(i)+9,Y(px[i])+9],fill=WHITE,outline=INK,width=4)
-        if i%3==0 or i==15: text(d,(X(i),815),ds[i],20,"r",anchor="ma")
-    for i,(a,b,c) in enumerate([("+34.3%","상장일 시가 $111.50","y"),("$81.91","최저 종가(11/24)","l"),("+46.6%","12/11 종가 $121.64","c")]):
+        if i%3==0 or i==N: text(d,(X(i),815),ds[i],20,"r",anchor="ma")
+    for i,(a,b,c) in enumerate([("+34.3%","상장일 시가 $111.50","y"),("$81.91","최저 종가(11/24)","l"),("+89.2%","12/24 종가 $157.05","c")]):
         popbox(d,t,1.0+i*2.0,1270,210+i*225,580,195,c,[(a,58,"k"),(b,26,"b")])
 def s_valuation(d,t,D):
-    title(d,t,"밸류에이션: 무엇과 비교하느냐에 따라","기준일 2026-12-11")
-    cs=[(1.63,"$","T","시가총액(Yahoo, 전체 클래스 포함 추정)","y",2),(46.1,"","x","시가총액 ÷ TTM 매출 $35.3B","p",1),(23.9,"","x","시가총액 ÷ 3분기 매출×4","c",1),(1.68,"","x","Series H 기업가치 $965B 대비","l",2)]
+    title(d,t,"밸류에이션: 무엇과 비교하느냐에 따라","기준일 2026-12-25 (12/24 종가)")
+    cs=[(2.10,"$","T","시가총액(Yahoo, 전체 클래스 포함 추정)","y",2),(59.5,"","x","시가총액 ÷ TTM 매출 $35.3B","p",1),(30.9,"","x","시가총액 ÷ 3분기 매출×4","c",1),(2.18,"","x","Series H 기업가치 $965B 대비","l",2)]
     for i,(v,pre,suf,lab,c,dec) in enumerate(cs):
         x=70+(i%2)*900; y=215+(i//2)*300; t0=0.5+i*1.3
         if popbox(d,t,t0,x,y,860,260,c):
@@ -208,7 +209,7 @@ def s_valuation(d,t,D):
     popbox(d,t,6.5,70,830,1780,50,"w",[("시가총액은 원문 미대조 추정치 · '3분기×4'는 계절성 미반영 단순 연환산",22,"b")],sh=6)
 def s_risks(d,t,D):
     title(d,t,"리스크와 관전 포인트")
-    rs=[("규제","6월 미 정부 지시로 모델 접근 18일 중단 전례","p"),("비용","9M2026 컴퓨트·인프라 $18.8B — 매출의 57%","o"),("회계","공정가치 손실 $94.3B — 주가 상승 시 다시 커질 수 있음","v"),("일회성","FY2025 Bartz 저작권 합의금 $1.5B","c"),("수급","보호예수 일부 해제(12/15 보도)·나스닥100 편입(12/21 예정)","y"),("지배구조","주식 클래스 A·N·T·E·F 다중 구조, 공익법인(PBC)","l")]
+    rs=[("규제","6월 미 정부 지시로 모델 접근 18일 중단 전례","p"),("비용","9M2026 컴퓨트·인프라 $18.8B — 매출의 57%","o"),("회계","공정가치 손실 $94.3B — 주가 상승 시 다시 커질 수 있음","v"),("일회성","FY2025 Bartz 저작권 합의금 $1.5B","c"),("수급","보호예수 1차 해제(12/15)·다음 1/5(보도), 나스닥100 편입(12/21)","y"),("지배구조","주식 클래스 A·N·T·E·F 다중 구조, 공익법인(PBC)","l")]
     for i,(a,b,c) in enumerate(rs):
         y=190+i*112; p=eout(prog(t,0.5+i*0.9,0.5)); x=70-(1-p)*600
         if p>0: box(d,x,y,190,80,c,sh=8); text(d,(x+95,y+40),a,30,"k",anchor="mm"); text(d,(x+230,y+22),b,28,"b")

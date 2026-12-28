@@ -21,12 +21,12 @@ for i,f in enumerate(models):
     lbl=f[2].replace("Claude ","").replace(" (Haiku 4.5 대비 약 75% 저렴)","")
     o.append(f'<rect x="{xx-9}" y="{yy-19}" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>')
     o.append(f'<text x="{xx}" y="{ty}" text-anchor="middle" font-size="13" font-weight="700">{lbl}</text>')
-prod=[("2026-04-17","Claude Design"),("2026-05-07","Office 앱 정식"),("2026-05-13","Small Business"),("2026-06-23","Claude Tag"),("2026-06-30","Claude Science"),("2026-07-07","Cowork 웹·모바일"),("2026-08-07","Code Auto 기본"),("2026-08-26","Chrome 정식"),("2026-09-16","Cowork+채팅 통합"),("2026-10-08","Docs·Slides·Design 정식"),("2026-10-15","Code Review 정식"),("2026-11-10","Data·Sheets"),("2026-12-01","Apple Watch")]
+prod=[("2026-04-17","Claude Design"),("2026-05-07","Office 앱 정식"),("2026-05-13","Small Business"),("2026-06-23","Claude Tag"),("2026-06-30","Claude Science"),("2026-07-07","Cowork 웹·모바일"),("2026-08-07","Code Auto 기본"),("2026-08-26","Chrome 정식"),("2026-09-16","Cowork+채팅 통합"),("2026-10-08","Docs·Slides·Design 정식"),("2026-10-15","Code Review 정식"),("2026-11-10","Data·Sheets"),("2026-12-01","Apple Watch"),("2026-12-21","3D Builds 베타")]
 for i,(d,t) in enumerate(prod):
     xx=x(d); yy=380; lvl=i%3; ty=[yy-30,yy+40,yy+72][lvl]
     o.append(f'<rect x="{xx-9}" y="{yy-19}" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>')
     o.append(f'<text x="{xx}" y="{ty}" text-anchor="middle" font-size="13" font-weight="700">{t}</text>')
-cap=[("2026-02-12","02/12 Series G $380B",-30),("2026-05-28","05/28 Series H $965B",-30),("2026-06-01","06/01 S-1 비공개 제출",40),("2026-10-26","10/26 S-1 공개",-30)]
+cap=[("2026-02-12","02/12 Series G $380B",-30),("2026-05-28","05/28 Series H $965B",-30),("2026-06-01","06/01 S-1 비공개 제출",40),("2026-10-26","10/26 S-1 공개",-30),("2026-12-15","12/15 보호예수 해제",-30),("2026-12-21","12/21 나스닥100 편입",40)]
 for d,t,dy in cap:
     xx=x(d); yy=600
     o.append(f'<rect x="{xx-9}" y="{yy-19}" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>')

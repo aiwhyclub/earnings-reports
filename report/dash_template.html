@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anthropic 상장 분석 앱</title>
-<meta name="claude:search" content="Anthropic(ANT) 나스닥 상장과 Claude 2026년 기능을 한 페이지에 모은 분석 앱. 3분 모션그래픽 영상, 손익 차트, 공모 구조, 주가 차트, 밸류에이션 계산기, 기능 108건 필터 표, 16장 슬라이드 뷰어, 영상 대본이 들어 있다. 굵은 검정 테두리와 원색 블록의 네오브루탈리즘 스타일 대시보드.">
+<meta name="claude:search" content="Anthropic(ANT) 나스닥 상장과 Claude 2026년 기능을 한 페이지에 모은 분석 앱. 3분 모션그래픽 영상, 손익 차트, 공모 구조, 주가 차트, 밸류에이션 계산기, 기능 129건 필터 표, 16장 슬라이드 뷰어, 영상 대본이 들어 있다. 굵은 검정 테두리와 원색 블록의 네오브루탈리즘 스타일 대시보드.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -46,20 +46,20 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 .st{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border:2px solid #111;color:#111}
 </style>
 <div class="app"><aside><h1>Anthropic 상장 분석</h1><div class="sm">Claude 2026 · 대시보드</div><nav id="nav" aria-label="화면"></nav></aside><main>
-<div class="top"><b>ANT · NASDAQ</b><div class="strip"><span>매출 9M $33.2B</span><span>조정 OPM +12%</span><span>종가 $121.64</span><span>공모가 $83</span><span>기능 108건</span><span style="background:#111;color:#fff">환율 1,319.60원/USD</span></div></div>
+<div class="top"><b>ANT · NASDAQ</b><div class="strip"><span>매출 9M $33.2B</span><span>조정 OPM +12%</span><span>종가 $157.05</span><span>공모가 $83</span><span>기능 129건</span><span style="background:#111;color:#fff">환율 1,338.20원/USD</span></div></div>
 <section class="view" id="home"><div class="w">
-<div class="vh"><h2>대시보드: 매출이 처음으로 컴퓨트 비용을 넘었다</h2><span class="sm">기준일 2026-12-11 종가 · 원화 환산 1,319.60원/USD(서울외국환중개 매매기준율) · 교육용, 투자 권유 아님</span></div>
+<div class="vh"><h2>대시보드: 매출이 처음으로 컴퓨트 비용을 넘었다</h2><span class="sm">기준일 2026-12-25 (미국·한국 휴장, 12/24 종가) · 원화 환산 1,338.20원/USD(서울외국환중개 매매기준율, 12/24) · 교육용, 투자 권유 아님</span></div>
 <div class="dg" style="margin-top:14px">
 <div class="s3 f" style="background:var(--y)"><span class="big">$33.2B</span><b>2026년 1~9월 매출</b><div class="sm">전년 동기 대비 +1,206%</div></div>
 <div class="s3 f" style="background:var(--l)"><span class="big">+12%</span><b>9M 조정영업이익률</b><div class="sm">GAAP -4%</div></div>
-<div class="s3 f" style="background:var(--p)"><span class="big">$121.64</span><b>12/11 종가</b><div class="sm">공모가 $83 대비 +46.6%</div></div>
-<div class="s3 f" style="background:var(--c)"><span class="big">108건</span><b>2026 주요 기능</b><div class="sm">모델 발표 12회 · 15개 모델</div></div>
+<div class="s3 f" style="background:var(--p)"><span class="big">$157.05</span><b>12/24 종가</b><div class="sm">공모가 $83 대비 +89.2%</div></div>
+<div class="s3 f" style="background:var(--c)"><span class="big">129건</span><b>2026 주요 기능</b><div class="sm">모델 발표 13회 · 17개 모델</div></div>
 <div class="s8 b"><div class="pt"><h3>매출 vs 컴퓨트 (USD 백만)</h3><a href="#finance">손익 보기</a></div><div class="bars" id="hrev"></div></div>
 <div class="s4 b"><div class="pt"><h3>영상</h3><a href="#video">대본 보기</a></div><video id="hv" controls preload="metadata" playsinline poster="poster.jpg" style="width:100%;aspect-ratio:16/9;background:#111;border:3px solid var(--ink)"></video><p class="sm" id="hvn"></p></div>
 <div class="s6 b"><div class="pt"><h3>상장 후 종가</h3><a href="#stock">주가 보기</a></div><svg id="hpx" viewBox="0 0 600 180" style="width:100%;height:180px" role="img" aria-label="종가 추이"></svg></div>
-<div class="s6 b"><div class="pt"><h3>기능 108건 분류</h3><a href="#features">DB 보기</a></div><div class="bars" id="hcat"></div></div>
+<div class="s6 b"><div class="pt"><h3>기능 129건 분류</h3><a href="#features">DB 보기</a></div><div class="bars" id="hcat"></div></div>
 <div class="s4 b"><div class="pt"><h3>공모</h3><a href="#ipo">공모 보기</a></div><ul style="margin:0;padding-left:18px"><li>공모가 $83 (희망가 $70~78)</li><li>옵션 포함 공모 총액 $93.5B</li><li>동시 사모 Class N $26.0B</li><li>상장일 시가 $111.50 (+34.3%)</li></ul></div>
-<div class="s4 b"><div class="pt"><h3>밸류에이션</h3><a href="#valuation">계산기</a></div><ul style="margin:0;padding-left:18px"><li>시가총액 $1.63T (Yahoo, 원문 미대조)</li><li>÷ TTM 매출 46.1x</li><li>÷ 3분기×4 23.9x</li><li>Series H 대비 1.68x</li></ul></div>
+<div class="s4 b"><div class="pt"><h3>밸류에이션</h3><a href="#valuation">계산기</a></div><ul style="margin:0;padding-left:18px"><li>시가총액 $2.10T (Yahoo, 원문 미대조)</li><li>÷ TTM 매출 59.5x</li><li>÷ 3분기×4 30.9x</li><li>Series H 대비 2.18x</li></ul></div>
 <div class="s4 f" style="background:var(--o)"><div class="pt"><h3>리스크 6개</h3><a href="#risks">리스크 보기</a></div><div>규제 · 비용 · 회계 · 일회성 · 수급 · 지배구조</div><b style="display:block;margin-top:8px">다음 확인: 조정이익률 10%, 컴퓨트 비율 50% 아래, NRR 둔화 속도</b></div>
 <div class="s12 b"><div class="pt"><h3>결과물 9종 확인</h3><a href="#files">전체 목록</a></div><div class="scroll"><table class="stack" id="hfiles"></table></div></div>
 </div></div></section>
@@ -74,8 +74,8 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 <li>공정가치 손실은 기업가치가 오를수록 커지는 구조라, 상장 후 처리 방식에 따라 다음 분기 순손익이 크게 달라질 수 있다. 확인 필요.</li></ul></div>
 <div class="f" style="background:var(--o)"><h3>확인되지 않은 것 (Insufficient Data)</h3><ul>
 <li>제품별·채널별 매출 구성: 투자설명서 요약 부분에서 찾지 못함</li>
-<li>전체 주식 클래스 합계 주식 수: 시가총액 $1.63T는 Yahoo 값, 원문 미대조</li>
-<li>보호예수 해제(12/15)·나스닥100 편입(12/21): 언론 보도 기준</li>
+<li>전체 주식 클래스 합계 주식 수: 시가총액 $2.10T는 Yahoo 값, 원문 미대조</li>
+<li>보호예수 1차 해제(12/15)·다음 해제(1/5), Russell 1000 편입(12/11): 언론 보도 기준. 나스닥100 편입(12/21)은 Nasdaq 발표</li>
 <li>Fable 5.1·Mythos 5.1 출시일: changelog 09-01, 뉴스룸 09-15로 다름(이 앱은 09-01 사용)</li></ul></div>
 </div></div>
 <h3 style="margin-top:30px">회사 공시 지표 (2026-09-30 기준)</h3>
@@ -99,7 +99,7 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 <div class="b"><div class="legend" id="leg"></div><div class="bars" id="fchart"></div><p class="sm" id="fnote"></p></div>
 <h3 style="margin-top:28px">요약 손익계산서 (USD 백만)</h3>
 <div class="scroll b" style="padding:0"><table id="is"></table></div>
-<div class="src">원화 환산은 1,319.60원/USD(서울외국환중개 매매기준율, 2026-12-11) 기준. 출처: SEC 424B4(2026-11-18) 요약 연결손익계산서. FY2023 '기타영업외손익'은 합계에서 역산한 값.</div>
+<div class="src">원화 환산은 1,338.20원/USD(서울외국환중개 매매기준율, 2026-12-24) 기준. 출처: SEC 424B4(2026-11-18) 요약 연결손익계산서. FY2023 '기타영업외손익'은 합계에서 역산한 값.</div>
 </div></section>
 
 <section class="view" id="ipo"><div class="w">
@@ -112,12 +112,12 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 
 <style>#pc{width:100%;height:340px;display:block}#tip{position:absolute;pointer-events:none;background:var(--y);color:#111;border:2px solid #111;padding:4px 8px;font-size:14px;font-weight:700;display:none}</style>
 <section class="view" id="stock"><div class="w">
-<h2>상장 후 주가: 공모가 아래로 갔다가 +46.6%</h2>
+<h2>상장 후 주가: 공모가 아래로 갔다가 +89.2%</h2>
 <div class="g g2">
 <div class="b" style="position:relative"><svg id="pc" role="img" aria-label="ANT 일별 종가 차트"></svg><div id="tip"></div><p class="sm">점선 = 공모가 $83. 점에 마우스를 올리면 값이 보입니다.</p></div>
 <div class="scroll b" style="padding:0;max-height:430px"><table id="pt"></table></div>
 </div>
-<div class="src">출처: Yahoo Finance 일봉(2026-11-19 ~ 12-11)</div>
+<div class="src">출처: Yahoo Finance 일봉(2026-11-19 ~ 12-24)</div>
 </div></section>
 
 <style>.calc input[type=range]{width:100%;padding:0;box-shadow:none;border:0;accent-color:#111;min-height:44px}.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin-top:14px}</style>
@@ -125,15 +125,15 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 <h2>밸류에이션 계산기</h2>
 <div class="b calc">
 <label for="px"><b>가정 주가: <span id="pxv"></span></b></label>
-<input type="range" id="px" min="60" max="200" step="0.01" value="121.64">
-<div class="btns"><button data-p="83">공모가 $83</button><button data-p="121.64">12/11 종가 $121.64</button><button data-p="81.91">최저 종가 $81.91</button><button data-p="126">최고 종가 $126.00</button></div>
+<input type="range" id="px" min="60" max="250" step="0.01" value="157.05">
+<div class="btns"><button data-p="83">공모가 $83</button><button data-p="157.05">12/24 종가 $157.05</button><button data-p="81.91">최저 종가 $81.91</button><button data-p="157.05">최고 종가 $157.05(12/24)</button><button data-p="161.87">52주 최고가 $161.87(장중)</button></div>
 <div class="out" id="vout"></div>
-<p class="sm">주식 수 가정: Yahoo 시가총액 ÷ 12/11 종가로 역산한 약 133.7억 주(전체 클래스 포함 추정, 원문 미대조). '3분기 × 4'는 계절성을 반영하지 않은 단순 연환산입니다.</p>
+<p class="sm">주식 수 가정: Yahoo 시가총액 ÷ 12/24 종가로 역산한 약 133.7억 주(전체 클래스 포함 추정, 원문 미대조). '3분기 × 4'는 계절성을 반영하지 않은 단순 연환산입니다.</p>
 </div>
 </div></section>
 
 <section class="view" id="models"><div class="w">
-<h2>2026 모델: 발표 12회, 모델 15개</h2>
+<h2>2026 모델: 발표 13회, 모델 17개</h2>
 <div class="g g3" id="mods"></div>
 <div class="b" style="margin-top:18px">6/12 미국 정부 지시로 Fable 5·Mythos 5 접근 중단 → 6/30 Fable 5 재배포(18일)</div>
 <div class="src">출처: Anthropic 뉴스룸, claude.com changelog. 분홍 = 프런티어급, 하늘 = Sonnet, 연두 = Haiku, 노랑 = Opus 4.x</div>
@@ -142,7 +142,7 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 <style>.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin:10px 0 4px}.mon div{background:var(--p);border:2px solid var(--ink);position:relative;transition:height .3s}.mon span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:13px;font-weight:700}.ml{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12px;text-align:center}
 .filt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin:14px 0}.filt input,.filt select{width:100%}</style>
 <section class="view" id="features"><div class="w">
-<h2>2026 기능 108건 데이터베이스</h2>
+<h2>2026 기능 129건 데이터베이스</h2>
 <div class="b"><b>월별 건수</b> <span class="sm" id="fcount"></span><div class="mon" id="mon"></div><div class="ml" id="ml"></div></div>
 <div class="filt"><input id="q" type="search" placeholder="기능 이름 검색" aria-label="기능 검색"><select id="fc" aria-label="분류"></select><select id="fm" aria-label="월"></select><select id="fs" aria-label="단계"></select></div>
 <div class="b" id="cats" style="margin-bottom:18px"></div>
@@ -164,7 +164,7 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 <h2>리스크와 관전 포인트</h2>
 <div class="g g2"><div class="g" id="rk"></div>
 <div class="f" style="background:var(--y)"><h3>다음 분기 확인할 것</h3><ol style="font-size:18px;font-weight:700"><li>분기 조정영업이익률 10% 이상 유지</li><li>컴퓨트·인프라 / 매출 50% 아래로</li><li>NRR 둔화 속도</li></ol></div></div>
-<div class="src">출처: SEC 424B4, Anthropic 뉴스룸, 언론 보도(보호예수·지수 편입)</div>
+<div class="src">출처: SEC 424B4, Anthropic 뉴스룸, Nasdaq 발표(나스닥100 편입), 언론 보도(보호예수·Russell)</div>
 </div></section>
 
 <style>.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px}.car figure{flex:0 0 100%;scroll-snap-align:center;margin:0}.car img{width:100%;display:block;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);aspect-ratio:16/9;background:#fff}
@@ -203,7 +203,7 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 <p class="sm">파일 자체는 채팅의 파일 카드에서 내려받을 수 있습니다.</p>
 </div></section>
 <section class="view" id="sources"><div class="w"><h2>출처</h2><ul id="srcs"></ul></div></section>
-<footer><div class="w">교육용 분석 · 투자 권유 아님 · 기준일 2026-12-11 종가</div></footer></main></div>
+<footer><div class="w">교육용 분석 · 투자 권유 아님 · 기준일 2026-12-25 (12/24 종가)</div></footer></main></div>
 <!--KRW-->
 <script>
 {
@@ -214,7 +214,7 @@ const n0=v=>v.toLocaleString('en-US'),pct=v=>(v>0?'+':'')+v.toFixed(0)+'%';
 const COL=['y','p','c','l','v','o'];
 // nav
 // KPI
-const K3=[['$33.2B','2026년 1~9월 매출','전년 동기 대비 +1,206%','y'],['+12%','9M 조정영업이익률','GAAP 영업이익률 -4%','l'],['$121.64','12/11 종가','공모가 $83 대비 +46.6%','p']];
+const K3=[['$33.2B','2026년 1~9월 매출','전년 동기 대비 +1,206%','y'],['+12%','9M 조정영업이익률','GAAP 영업이익률 -4%','l'],['$157.05','12/24 종가','공모가 $83 대비 +89.2%','p']];
 $('#kpi3').innerHTML=K3.map(k=>`<div class="f" style="background:var(--${k[3]})"><span class="big">${k[0]}</span><b>${k[1]}</b><div class="sm">${k[2]}</div></div>`).join('');
 $('#kpis').innerHTML=D.kpi.map((k,i)=>`<div class="f" style="background:var(--${COL[i%6]})"><span class="big" style="font-size:30px">${esc(k[1])}</span><b>${esc(k[0])}</b><div class="sm">${esc(k[2])}</div></div>`).join('');
 const R=D.IS['매출(Revenue)'],CP=D.IS['컴퓨트·인프라'],OP=D.IS['영업손실'],AO=D.IS['조정영업이익(Non-GAAP)'],NL=D.IS['순손실'],FV=D.IS['전환사채·파생·SAFE 공정가치 변동'];
@@ -224,8 +224,8 @@ $('#facts').innerHTML=[
 `9M26 순손실 ${n0(NL[4])} (${krw(NL[4]*1e6)}) 중 공정가치 변동 ${n0(FV[4])} (${krw(FV[4]*1e6)}, ${(FV[4]/NL[4]*100).toFixed(1)}%)`,
 '고객: 연 10만 달러 이상 11,900+, 100만 달러 이상 1,900+, 1,000만 달러 이상 약 250. NRR 약 900%',
 '공모가 $83(희망가 $70~78), 추가배정 1.47억 주 전량 행사 → 공모 총액 $93.5B. 동시 사모 Class N $26.0B',
-'주가: 상장일 시가 $111.50(+34.3%), 최저 종가 $81.91(11/24), 12/11 $121.64',
-'2026 기능: 주요·핵심 108건(모델 발표 12회·15개 모델, Claude 앱 39건, 플랫폼·API 18건)'].map(s=>`<li>${esc(s)}</li>`).join('');
+'주가: 상장일 시가 $111.50(+34.3%), 최저 종가 $81.91(11/24), 12/24 $157.05(상장 후 최고 종가)',
+'2026 기능: 주요·핵심 129건(모델 발표 13회·17개 모델, Claude 앱 46건, 플랫폼·API 21건)'].map(s=>`<li>${esc(s)}</li>`).join('');
 // timeline
 $('#tl').innerHTML=D.timeline.map((e,i)=>`<div class="f" style="background:var(--${COL[i%5]})"><b>${e[0].slice(5).replace('-','.')}</b>${esc(e[1])}</div>`).join('');
 // finance chart
@@ -250,8 +250,8 @@ $('#offer').innerHTML=[['$83.00','공모가 (희망가 $70~78, 상단 대비 +6.
 $('#priv').innerHTML=D.priv.map((p,i)=>`<div class="b"><span class="big">$${p[3]}B</span><b>${p[0]} · ${p[1]}</b><div class="sm">투자금 $${p[2]}B. 기업가치 기준 대비 현재 시가총액 ${(D.yahoo['시가총액(USD)']/1e9/p[3]).toFixed(2)}배</div></div>`).join('');
 // price chart
 const P=D.prices,ipo=83,svg=$('#pc'),tip=$('#tip');
-function pdraw(){const W=svg.clientWidth,H=340,l=44,r=14,t=14,b=34;const X=i=>l+i*(W-l-r)/(P.length-1),Y=v=>t+(140-v)/(140-70)*(H-t-b);
- let s='';for(let v=70;v<=140;v+=10)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".15"/><text x="${l-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="currentColor">${v}</text>`;
+function pdraw(){const W=svg.clientWidth,H=340,l=44,r=14,t=14,b=34;const X=i=>l+i*(W-l-r)/(P.length-1),Y=v=>t+(170-v)/(170-70)*(H-t-b);
+ let s='';for(let v=70;v<=170;v+=10)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".15"/><text x="${l-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="currentColor">${v}</text>`;
  s+=`<line x1="${l}" x2="${W-r}" y1="${Y(ipo)}" y2="${Y(ipo)}" stroke="currentColor" stroke-width="3" stroke-dasharray="10 7"/>`;
  s+=`<polyline fill="none" stroke="#FF6B9D" stroke-width="5" stroke-linejoin="round" points="${P.map((p,i)=>X(i)+','+Y(p[2])).join(' ')}"/>`;
  s+=P.map((p,i)=>`<rect data-i="${i}" x="${X(i)-7}" y="${Y(p[2])-7}" width="14" height="14" fill="#fff" stroke="#111" stroke-width="3"/>`+(i%3==0||i==P.length-1?`<text x="${X(i)}" y="${H-10}" font-size="12" text-anchor="middle" fill="currentColor">${p[0].slice(5).replace('-','/')}</text>`:'')).join('');
@@ -259,14 +259,14 @@ function pdraw(){const W=svg.clientWidth,H=340,l=44,r=14,t=14,b=34;const X=i=>l+
 const ro=new ResizeObserver(pdraw);ro.observe(svg);
 svg.addEventListener('pointermove',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i===undefined){tip.style.display='none';return}const p=P[+i],bb=svg.getBoundingClientRect(),eb=e.target.getBoundingClientRect();tip.style.display='block';tip.textContent=`${p[0]} 종가 $${p[2]} (공모가 대비 ${pct((p[2]/ipo-1)*100)})`;tip.style.left=Math.min(eb.left-bb.left,bb.width-220)+'px';tip.style.top=(eb.top-bb.top-34)+'px'});
 svg.addEventListener('pointerleave',()=>tip.style.display='none');
-$('#pt').innerHTML='<thead><tr><th>날짜</th><th>시가</th><th>종가</th><th>공모가 대비</th></tr></thead><tbody>'+P.map(p=>`<tr><td>${p[0]}</td><td>$${p[1]}</td><td>$${p[2]}</td><td class="${p[2]<ipo?'neg':''}">${pct((p[2]/ipo-1)*100)}</td></tr>`).join('')+'</tbody>';
+$('#pt').innerHTML='<thead><tr><th>날짜</th><th>시가</th><th>종가</th><th>공모가 대비</th></tr></thead><tbody>'+P.map(p=>`<tr><td>${p[0]}</td><td>$${p[1]}</td><td>$${p[2]}</td><td class="${p[2]<ipo?'neg':''}">${((p[2]/ipo-1)*100>=0?'+':'')+((p[2]/ipo-1)*100).toFixed(1)}%</td></tr>`).join('')+'</tbody>';
 // valuation
-const SH=D.yahoo['시가총액(USD)']/121.64,TTM=D.yahoo['TTM 매출(USD)'],Q4=17.0e9*4,SH_H=965e9;
+const SH=D.yahoo['시가총액(USD)']/157.05,TTM=D.yahoo['TTM 매출(USD)'],Q4=17.0e9*4,SH_H=965e9;
 function vdraw(){const p=+$('#px').value,m=p*SH;$('#pxv').textContent='$'+p.toFixed(2);
  $('#vout').innerHTML=[['$'+(m/1e12).toFixed(2)+'T','추정 시가총액','y'],[(m/TTM).toFixed(1)+'x','시가총액 ÷ TTM 매출 $35.3B','p'],[(m/Q4).toFixed(1)+'x','시가총액 ÷ 3분기 매출×4 ($68.0B)','c'],[(m/SH_H).toFixed(2)+'x','Series H 기업가치 $965B 대비','l'],[pct((p/ipo-1)*100),'공모가 $83 대비','v']].map(o=>`<div class="f" style="background:var(--${o[2]})"><span class="big" style="font-size:34px">${o[0]}</span><b>${o[1]}</b></div>`).join('')}
 $('#px').addEventListener('input',vdraw);document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{$('#px').value=b.dataset.p;vdraw()}));vdraw();
 // models
-const M=[['02.05','Opus 4.6'],['02.17','Sonnet 4.6'],['04.16','Opus 4.7'],['05.28','Opus 4.8'],['06.09','Fable 5 · Mythos 5'],['06.30','Sonnet 5'],['07.24','Opus 5'],['09.01','Fable 5.1 · Mythos 5.1'],['09.22','Opus 5.5'],['09.28','Sonnet 5.5'],['10.07','Haiku 5.5'],['11.09','Fable 5.2 · Mythos 5.2']];
+const M=[['02.05','Opus 4.6'],['02.17','Sonnet 4.6'],['04.16','Opus 4.7'],['05.28','Opus 4.8'],['06.09','Fable 5 · Mythos 5'],['06.30','Sonnet 5'],['07.24','Opus 5'],['09.01','Fable 5.1 · Mythos 5.1'],['09.22','Opus 5.5'],['09.28','Sonnet 5.5'],['10.07','Haiku 5.5'],['11.09','Fable 5.2 · Mythos 5.2'],['12.21','Opus 5.6 · Sonnet 5.6']];
 const mc=n=>/Fable|Mythos|Opus 5/.test(n)?'p':/Sonnet/.test(n)?'c':/Haiku/.test(n)?'l':'y';
 $('#mods').innerHTML=M.map(m=>`<div class="f" style="background:var(--${mc(m[1])})"><div class="sm">${m[0]}</div><b style="font-size:21px">${m[1]}</b></div>`).join('');
 // features
@@ -285,14 +285,14 @@ function ff(){const q=$('#q').value.trim().toLowerCase(),c=$('#fc').value,m=$('#
  $('#ft').innerHTML='<thead><tr><th>날짜</th><th>분류</th><th>기능</th><th>단계</th><th>출처</th></tr></thead><tbody>'+rows.map(f=>`<tr><td>${f[0]}</td><td>${esc(f[1])}</td><td style="text-align:left">${esc(f[2])}</td><td style="text-align:left">${esc(f[3])}</td><td><a href="${esc(D.src[f[4]])}">${f[4]=='N'?'뉴스룸':'changelog'}</a></td></tr>`).join('')+'</tbody>'}
 ['#q','#fc','#fm','#fs'].forEach(s=>$(s).addEventListener('input',ff));ff();
 // flywheel
-const FN=[['프런티어 모델','연 12회 발표','#FFD23F'],['제품 표면 확장','Code·Cowork·Tag','#FF6B9D'],['엔터프라이즈 도입','10만$+ 고객 11,900+','#4CC9F0'],['매출 성장','9M +1,206%','#B8F35A'],['컴퓨트 투자','9M $18.8B','#A78BFA']];
+const FN=[['프런티어 모델','연 13회 발표','#FFD23F'],['제품 표면 확장','Code·Cowork·Tag','#FF6B9D'],['엔터프라이즈 도입','10만$+ 고객 11,900+','#4CC9F0'],['매출 성장','9M +1,206%','#B8F35A'],['컴퓨트 투자','9M $18.8B','#A78BFA']];
 const fc=Array.from({length:5},(_,i)=>[450+320*Math.cos(-Math.PI/2+i*2*Math.PI/5),215+165*Math.sin(-Math.PI/2+i*2*Math.PI/5)]);
 let fs='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>';
 fc.forEach((a,i)=>{const b=fc[(i+1)%5],s=[a[0]+(b[0]-a[0])*.3,a[1]+(b[1]-a[1])*.3],e=[a[0]+(b[0]-a[0])*.7,a[1]+(b[1]-a[1])*.7];fs+=`<line x1="${s[0]}" y1="${s[1]}" x2="${e[0]}" y2="${e[1]}" stroke="currentColor" stroke-width="6" marker-end="url(#ah)"/>`});
 fc.forEach((p,i)=>{fs+=`<rect x="${p[0]-104}" y="${p[1]-34}" width="208" height="68" fill="#111" transform="translate(6 6)"/><rect x="${p[0]-104}" y="${p[1]-34}" width="208" height="68" fill="${FN[i][2]}" stroke="#111" stroke-width="3"/><text x="${p[0]}" y="${p[1]-5}" text-anchor="middle" font-size="18" font-weight="900" fill="#111">${FN[i][0]}</text><text x="${p[0]}" y="${p[1]+20}" text-anchor="middle" font-size="14" font-weight="700" fill="#111">${FN[i][1]}</text>`});
 $('#fly').innerHTML=fs;
 // risks
-const RK=[['규제','6월 미 정부 지시로 Fable 5·Mythos 5 접근이 18일간 중단된 전례','p'],['비용','9M2026 컴퓨트·인프라 $18.8B — 매출의 57%','o'],['회계','공정가치 변동 손실 $94.3B: 주가가 오르면 다시 커질 수 있음(상장 후 처리 방식 확인 필요)','v'],['일회성','FY2025 Bartz 저작권 합의금 $1.5B','c'],['수급','보호예수 일부 해제(12/15 보도) · 나스닥100 편입(12/21 예정, 보도)','y'],['지배구조','주식 클래스 A·N·T·E·F 다중 구조, 공익법인(PBC)','l']];
+const RK=[['규제','6월 미 정부 지시로 Fable 5·Mythos 5 접근이 18일간 중단된 전례','p'],['비용','9M2026 컴퓨트·인프라 $18.8B — 매출의 57%','o'],['회계','공정가치 변동 손실 $94.3B: 주가가 오르면 다시 커질 수 있음(상장 후 처리 방식 확인 필요)','v'],['일회성','FY2025 Bartz 저작권 합의금 $1.5B','c'],['수급','보호예수 1차 해제(12/15, 최대 3.03억 주) · 다음 해제 1/5 예정(보도) · 나스닥100 편입(12/21) 완료','y'],['지배구조','주식 클래스 A·N·T·E·F 다중 구조, 공익법인(PBC)','l']];
 $('#rk').innerHTML=RK.map(r=>`<div class="b" style="display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:center"><span class="f" style="background:var(--${r[2]});padding:6px;text-align:center;font-weight:900">${r[0]}</span><span>${esc(r[1])}</span></div>`).join('');
 // slides
 const car=$('#car');car.innerHTML=D.slides.map((t,i)=>`<figure><img loading="lazy" src="slides/s-${String(i+1).padStart(2,'0')}.jpg" alt="슬라이드 ${i+1}: ${esc(t)}"><figcaption>${i+1}. ${esc(t)}${D.slide_krw[i].length?`<div class="sm" style="font-weight:500;margin-top:4px">원화 환산: ${D.slide_krw[i].map(esc).join(' · ')}</div>`:''}</figcaption></figure>`).join('');
@@ -305,21 +305,21 @@ $('#vs').innerHTML='<thead><tr><th>#</th><th>시간</th><th>장면</th><th>자�
 $('#vs').addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(t!==undefined){const v=$('#vid');v.currentTime=+t;v.scrollIntoView({block:'center'});v.play().catch(()=>{})}});
 $('#sbt').innerHTML='<thead><tr><th>#</th><th>시간</th><th>화면</th><th>내레이션</th><th>자막</th><th>출처</th></tr></thead><tbody>'+D.sb.map(r=>`<tr>${r.map((c,j)=>`<td style="${j>1?'text-align:left':''}">${esc(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 // sources
-$('#srcs').innerHTML=[['SEC 424B4 투자설명서(2026-11-18)',D.sec],['SEC 공모가 확정 FWP(2026-11-18)',D.fwp],['Anthropic 뉴스룸',D.src.N],['claude.com changelog',D.src.C],['Yahoo Finance ANT','https://finance.yahoo.com/quote/ANT/'],['원화 환산 환율: 서울외국환중개 매매기준율 1,319.60원/USD (2026-12-11)','http://www.smbs.biz/ExRate/StdExRate.jsp']].map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+$('#srcs').innerHTML=[['SEC 424B4 투자설명서(2026-11-18)',D.sec],['SEC 공모가 확정 FWP(2026-11-18)',D.fwp],['Anthropic 뉴스룸',D.src.N],['claude.com changelog',D.src.C],['Yahoo Finance ANT','https://finance.yahoo.com/quote/ANT/'],['원화 환산 환율: 서울외국환중개 매매기준율 1,338.20원/USD (2026-12-24)','http://www.smbs.biz/ExRate/StdExRate.jsp']].map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
 // ---- dashboard additions ----
-const PAGES=[['home','대시보드'],['summary','핵심 요약'],['timeline','상장 일정'],['finance','손익'],['ipo','공모'],['stock','주가'],['valuation','계산기'],['models','모델'],['features','기능 DB','108'],['diagram','다이어그램'],['risks','리스크'],['slides','PPT 슬라이드','16'],['video','영상'],['excel','엑셀','7'],['docs','문서'],['files','결과물','9'],['sources','출처']];
+const PAGES=[['home','대시보드'],['summary','핵심 요약'],['timeline','상장 일정'],['finance','손익'],['ipo','공모'],['stock','주가'],['valuation','계산기'],['models','모델'],['features','기능 DB','129'],['diagram','다이어그램'],['risks','리스크'],['slides','PPT 슬라이드','16'],['video','영상'],['excel','엑셀','7'],['docs','문서'],['files','결과물','9'],['sources','출처']];
 $('#nav').innerHTML=PAGES.map(([h,t,c])=>`<a href="#${h}">${t}${c?`<i>${c}</i>`:''}</a>`).join('');
 function route(){let h=location.hash.slice(1);if(!PAGES.some(v=>v[0]==h))h='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));window.scrollTo(0,0);if(h=='stock')pdraw();if(h=='slides')go(0)}
 addEventListener('hashchange',route);
 // video sources
-const VS=[['v1','v1 · 로컬 음성 · 3:00','video.mp4']];if(D.v2)VS.unshift(['v2',`v2 · VoiceStudio(OmniVoice) 음성 · ${tc(D.vlen)}`,'video_v2.mp4']);
+const VS=[['v3',`최신 · 기준일 2026-12-25 · OmniVoice 음성 · ${tc(D.vlen)}`,'video_v3.mp4']];
 let vcur=VS[0];const setV=v=>{vcur=v;$('#vid').src=v[2];$('#vmeta').textContent=v[1]+' · 16:9 1920×1080 · 1.3배속 나레이션';$('#vtab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v[0]))};
 $('#vtab').innerHTML=VS.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join('');$('#vtab').onclick=e=>{const b=e.target.closest('button');if(b)setV(VS.find(v=>v[0]==b.dataset.v))};setV(VS[0]);
 $('#hv').src=VS[0][2];$('#hvn').textContent=VS[0][1];
 if(D.v2)$('#vs').insertAdjacentHTML('beforebegin','');
 // home
 {const mx=Math.max(...R,...CP);$('#hrev').innerHTML=D.periods.map((p,i)=>`<div class="row"><b>${p}</b><div class="tr"><div class="bw"><div class="bar" style="width:${Math.max(1,R[i]/mx*68)}%;background:var(--p)"></div><em>${n0(R[i])} (${krw(R[i]*1e6)})</em></div><div class="bw"><div class="bar" style="width:${Math.max(1,CP[i]/mx*68)}%;background:var(--c)"></div><em>${n0(CP[i])} (${krw(CP[i]*1e6)})</em></div></div></div>`).join('')+'<div class="legend"><span><i style="background:var(--p)"></i>매출</span><span><i style="background:var(--c)"></i>컴퓨트·인프라</span></div>';
-const X=i=>20+i*560/(P.length-1),Y=v=>170-(v-70)/(130-70)*160;
+const X=i=>20+i*560/(P.length-1),Y=v=>170-(v-70)/(170-70)*160;
 $('#hpx').innerHTML=`<line x1="20" x2="580" y1="${Y(83)}" y2="${Y(83)}" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/><text x="582" y="${Y(83)+4}" font-size="12" fill="currentColor" text-anchor="end" dy="-6">공모가 $83</text><polyline fill="none" stroke="#FF6B9D" stroke-width="5" points="${P.map((p,i)=>X(i)+','+Y(p[2])).join(' ')}"/>`+P.map((p,i)=>`<rect x="${X(i)-5}" y="${Y(p[2])-5}" width="10" height="10" fill="#fff" stroke="#111" stroke-width="2"/>`).join('');
 const cc={};FE.forEach(f=>cc[f[1]]=(cc[f[1]]||0)+1);const cm=Math.max(...Object.values(cc));
 $('#hcat').innerHTML=Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([k,v],i)=>`<div class="row"><b style="font-size:14px">${esc(k)}</b><div class="bw"><div class="bar" style="width:${v/cm*85}%;background:var(--${COL[i%6]})"></div><em>${v}</em></div></div>`).join('')}

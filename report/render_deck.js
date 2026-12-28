@@ -55,9 +55,9 @@ const L={
   box(s,0.6,5.75,12.1,0.8,"yellow",{text:d.note,size:13,bold:true});},
  kpigrid(s,d){ d.items.forEach((it,i)=>{const x=0.6+(i%3)*4.1, y=1.5+Math.floor(i/3)*2.55; box(s,x,y,3.85,2.25,["pink","yellow","cyan","lime","violet","orange"][i%6]);
    s.addText([{text:it[0],options:{fontSize:34,bold:true,breakLine:true}},{text:it[1],options:{fontSize:14}}],{x:x+0.25,y:y+0.15,w:3.35,h:1.95,color:T.ink,margin:0,valign:"middle",isTextBox:true});});},
- models(s,d){ d.models.forEach((m,i)=>{const x=0.6+(i%4)*3.1, y=1.45+Math.floor(i/4)*1.45; const big=/Fable|Mythos|Opus 5/.test(m[1]);
-   box(s,x,y,2.85,1.2,big?"pink":(/Sonnet/.test(m[1])?"cyan":(/Haiku/.test(m[1])?"lime":"yellow")));
-   s.addText([{text:m[0],options:{fontSize:12,bold:true,breakLine:true}},{text:m[1],options:{fontSize:16,bold:true}}],{x:x+0.15,y:y+0.08,w:2.55,h:1.04,color:T.ink,margin:0,valign:"middle",isTextBox:true});});
+ models(s,d){ const C=d.models.length>12?5:4, MW=(12.1-(C-1)*0.25)/C; d.models.forEach((m,i)=>{const x=0.6+(i%C)*(MW+0.25), y=1.45+Math.floor(i/C)*1.45; const big=/Fable|Mythos|Opus 5/.test(m[1]);
+   box(s,x,y,MW,1.2,big?"pink":(/Sonnet/.test(m[1])?"cyan":(/Haiku/.test(m[1])?"lime":"yellow")));
+   s.addText([{text:m[0],options:{fontSize:12,bold:true,breakLine:true}},{text:m[1],options:{fontSize:16,bold:true}}],{x:x+0.15,y:y+0.08,w:MW-0.3,h:1.04,color:T.ink,margin:0,valign:"middle",isTextBox:true});});
   box(s,0.6,5.9,12.1,0.62,"FFFFFF",{text:d.note,size:13,bold:true});},
  hbar(s,d){ sub(s,d.sub); box(s,0.6,1.65,6.6,4.85,"FFFFFF");
   s.addChart(pres.charts.BAR,[{name:"건수",labels:d.categories.slice().reverse(),values:d.values.slice().reverse()}],{x:0.7,y:1.75,w:6.4,h:4.65,barDir:"bar",chartColors:[T.pink],showLegend:false,showValue:true,dataLabelPosition:"outEnd",valAxisHidden:true,...axis,catAxisLabelFontSize:11});

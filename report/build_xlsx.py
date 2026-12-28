@@ -13,14 +13,14 @@ def hdr(ws,r,vals):
 wb=Workbook()
 ws=wb.active; ws.title="안내"
 for row in [["Anthropic(ANT) IPO 상장 분석 · Claude 2026 기능 워크북"],[],
- ["작성일","2026-12-12 (주가 기준일: 2026-12-11 종가)"],
+ ["작성일","2026-12-28 (기준일: 2026-12-25 · 미국·한국 휴장으로 최종 거래일 2026-12-24 종가 사용)"],
  ["원자료","SEC 최종 투자설명서(424B4, 2026-11-18) 요약 손익표 · 공모가 확정 FWP · Yahoo Finance 주가 · Anthropic 뉴스룸 · claude.com changelog"],
  ["단위","손익=백만 달러(USD mm), 주가=달러, 시가총액=십억 달러"],
  ["색 규칙","파란 글자=원문 입력값 · 검정=계산식 · 초록=다른 시트 참조 · 노란 바탕=핵심 결과"],
  ["주의 1","순손실의 대부분은 전환사채·파생·SAFE 공정가치 변동(현금 유출 없음). 영업 실적은 '영업손실'과 회사 제시 Non-GAAP로 따로 본다"],
  ["주의 2","2023년 '기타영업외손익' 칸은 원문에서 각주로 깨져 있어 '합계−이자−공정가치'로 역산(-2)"],
  ["주의 3","시가총액은 Yahoo Finance 값(전체 주식 클래스 포함 추정, 원문 미대조). Class A 주식 수만으로 계산하면 다름"],
- ["주의 4","changelog 공개 범위는 2026-04-23부터. 1~4월 기능은 Anthropic 뉴스룸 발표로 보완. 기능DB는 '주요·핵심' 108건 선별본"],
+ ["주의 4","changelog 공개 범위는 2026-04-23부터. 1~4월 기능은 Anthropic 뉴스룸 발표로 보완. 기능DB는 '주요·핵심' 129건 선별본(뉴스룸·changelog 2026-12-22 게시분까지)"],
  ["주의 5","교육·실습용 분석이며 투자 권유가 아님"]]:
     ws.append(row)
 ws["A1"].font=f(bold=True,size=14)
@@ -113,22 +113,24 @@ for i,(k,fm,fmt) in enumerate(calc):
     ov.cell(r,1,k).font=BOLD; c=ov.cell(r,2,fm); c.number_format=fmt; c.fill=KEY; CR[k]=r; r+=1
 # fix ref for option total: uses 공모 주식 합계 row
 ov.cell(CR["공모 총액(옵션 전량 행사, USD B)"],2,f"=B{CR['공모 주식 합계(옵션 포함, 주)']}*B{O['공모가(USD)']}/1e9")
-r+=1; ov.cell(r,1,"상장 후 주가·밸류 (기준일 2026-12-11)").font=f(bold=True,size=12); r+=1
-inp=[("12/11 종가(USD)",PRICES[-1][2],"Yahoo"),("상장일 시가(USD)",PRICES[0][1],"Yahoo"),("상장일 종가(USD)",PRICES[0][2],"Yahoo"),
+r+=1; ov.cell(r,1,"상장 후 주가·밸류 (기준일 2026-12-25, 12/24 종가)").font=f(bold=True,size=12); r+=1
+inp=[("12/24 종가(USD)",PRICES[-1][2],"Yahoo"),("상장일 시가(USD)",PRICES[0][1],"Yahoo"),("상장일 종가(USD)",PRICES[0][2],"Yahoo"),
  ("시가총액(USD B, Yahoo)",YAHOO["시가총액(USD)"]/1e9,"Yahoo, 전체 클래스 포함 추정"),("TTM 매출(USD B)",None,"손익_SEC 검산 행 참조"),
- ("2026 3분기 매출(USD B)",17.0,"424B4 요약"),("Series H 기업가치(USD B)",965,"Anthropic 2026-05-28"),("Series G 기업가치(USD B)",380,"Anthropic 2026-02-12")]
+ ("2026 3분기 매출(USD B)",17.0,"424B4 요약"),("Series H 기업가치(USD B)",965,"Anthropic 2026-05-28"),("Series G 기업가치(USD B)",380,"Anthropic 2026-02-12"),("원/USD 환율",FX,"서울외국환중개 매매기준율 2026-12-24")]
 V={}
 for k,v,src in inp:
     ov.cell(r,1,k); 
     if v is None: c=ov.cell(r,2,f"='손익_SEC'!F{TTMROW}/1000"); c.font=GREEN
     else: c=ov.cell(r,2,v); c.font=BLUE
     c.number_format='#,##0.00'; ov.cell(r,3,src); V[k]=r; r+=1
-vc=[("공모가 대비 12/11 종가",f"=B{V['12/11 종가(USD)']}/B{O['공모가(USD)']}-1",P),
+vc=[("공모가 대비 12/24 종가",f"=B{V['12/24 종가(USD)']}/B{O['공모가(USD)']}-1",P),
  ("상장일 시가 상승률(공모가 대비)",f"=B{V['상장일 시가(USD)']}/B{O['공모가(USD)']}-1",P),
  ("상장일 종가 상승률(공모가 대비)",f"=B{V['상장일 종가(USD)']}/B{O['공모가(USD)']}-1",P),
  ("시가총액 / TTM 매출",f"=B{V['시가총액(USD B, Yahoo)']}/B{V['TTM 매출(USD B)']}",X),
  ("시가총액 / 3분기 매출×4",f"=B{V['시가총액(USD B, Yahoo)']}/(B{V['2026 3분기 매출(USD B)']}*4)",X),
- ("시가총액 / Series H 기업가치",f"=B{V['시가총액(USD B, Yahoo)']}/B{V['Series H 기업가치(USD B)']}",X)]
+ ("시가총액 / Series H 기업가치",f"=B{V['시가총액(USD B, Yahoo)']}/B{V['Series H 기업가치(USD B)']}",X),
+ ("12/24 종가(원)",f"=B{V['12/24 종가(USD)']}*B{V['원/USD 환율']}",'#,##0'),
+ ("시가총액(원, 조)",f"=B{V['시가총액(USD B, Yahoo)']}*B{V['원/USD 환율']}/1000",'#,##0.0')]
 for k,fm,fmt in vc:
     ov.cell(r,1,k).font=BOLD; c=ov.cell(r,2,fm); c.number_format=fmt; c.fill=KEY; r+=1
 ov.cell(r+1,1,"메모: '3분기 매출×4'는 단순 연환산(계절성 미반영). 시가총액은 Yahoo 값으로 원문 대조 전 참고치").font=f(italic=True,color="666666")
