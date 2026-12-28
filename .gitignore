@@ -6,3 +6,4 @@ sc_*.mp4
 video_only.mp4
 model/
 .vercel/
+report/companies/.cache/

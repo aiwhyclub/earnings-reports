@@ -16,7 +16,8 @@ window.convKRW=conv;
 const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT']);
 const BIG=n=>{const e=n.parentElement;return e&&e.classList&&e.classList.contains('big')?e:null};
 const KW=/\s\(([-\d,.~]+(?:조|억)?\s?원)\)/g;
-function apply(n){const b=BIG(n);if(b&&b.querySelector('.kw'))return;const v=conv(n.nodeValue);if(b&&KW.test(v)){KW.lastIndex=0;b.innerHTML=v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(KW,'<span class="kw">$1</span>');return}KW.lastIndex=0;if(v!==n.nodeValue)n.nodeValue=v}
+const OWN=n=>{const e=n.parentElement;return e&&e.closest&&e.closest('.lk')}; // 조회 화면은 원화를 직접 계산해 표시
+function apply(n){if(OWN(n))return;const b=BIG(n);if(b&&b.querySelector('.kw'))return;const v=conv(n.nodeValue);if(b&&KW.test(v)){KW.lastIndex=0;b.innerHTML=v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(KW,'<span class="kw">$1</span>');return}KW.lastIndex=0;if(v!==n.nodeValue)n.nodeValue=v}
 window.applyKRW=apply;
 function walk(root){const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>SKIP.has(n.parentNode&&n.parentNode.nodeName)?2:(/\$\d|\d\s?(조|억|천만|백만|만|천)?\s?달러/.test(n.nodeValue)?1:2)});const ns=[];while(it.nextNode())ns.push(it.currentNode);for(const n of ns)apply(n)}
 window.walkKRW=walk;
