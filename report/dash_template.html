@@ -48,7 +48,8 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.doc{line-height:1.7}.doc table{margin:10px 0}.doc h1{font-size:26px}.doc h2{font-size:21px;margin-top:22px}
 .st{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border:2px solid #111;color:#111}
 </style>
-<div class="app"><aside><h1>미국 상장사 <br>실적 조회</h1><div class="modes"><a href="#lookup" data-m="basic"><b>기본</b>기업 실적 조회</a><a href="#home" data-m="ext"><b>확장판</b>Anthropic IPO</a></div><nav id="nav" aria-label="확장판 화면"></nav></aside><main>
+<!--DECK-->
+<div class="app"><aside><h1>미국 상장사 <br>실적 조회</h1><div class="modes"><a href="#intro" data-m="intro"><b>소개</b>과제 소개</a><a href="#lookup" data-m="basic"><b>기본</b>기업 실적 조회</a><a href="#home" data-m="ext"><b>확장판</b>Anthropic IPO</a><a href="#roadmap" data-m="roadmap"><b>계획</b>로드맵</a></div><nav id="nav" aria-label="확장판 화면"></nav></aside><main>
 <div class="top" id="top"><b><span class="xt">확장판</span>Anthropic IPO</b><div class="strip"><span>매출 9M $33.2B</span><span>조정 OPM +12%</span><span>종가 $157.05</span><span>공모가 $83</span><span>기능 129건</span><span style="background:#111;color:#fff">환율 1,338.20원/USD</span></div></div>
 <!--LOOKUP-->
 <section class="view" id="home"><div class="w">
@@ -313,7 +314,9 @@ $('#srcs').innerHTML=[['SEC 424B4 투자설명서(2026-11-18)',D.sec],['SEC 공�
 // ---- dashboard additions ----
 const PAGES=[['home','대시보드'],['summary','핵심 요약'],['timeline','상장 일정'],['finance','손익'],['ipo','공모'],['stock','주가'],['valuation','계산기'],['models','모델'],['features','기능 DB','129'],['diagram','다이어그램'],['risks','리스크'],['slides','PPT 슬라이드','16'],['video','영상'],['excel','엑셀','7'],['docs','문서'],['files','결과물','9'],['sources','출처']];
 $('#nav').innerHTML=PAGES.map(([h,t,c])=>`<a href="#${h}">${t}${c?`<i>${c}</i>`:''}</a>`).join('');
-function route(){let[h,qs]=location.hash.slice(1).split('?');if(!PAGES.some(v=>v[0]==h))h='lookup';const basic=h=='lookup';document.querySelector('.app').dataset.mode=basic?'basic':'ext';document.querySelectorAll('.modes a').forEach(a=>a.classList.toggle('on',(a.dataset.m=='basic')==basic));if(basic)lookupRoute(qs);else document.title='확장판: Anthropic IPO';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));window.scrollTo(0,0);if(!qs)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:!basic&&innerWidth<=820?document.getElementById(h).getBoundingClientRect().top+scrollY-14:0,behavior:'instant'})));if(h=='stock')pdraw();if(h=='slides')go(0)}
+// 주소에 화면 이름이 없으면 과제 소개부터 보여 줍니다. 소개와 로드맵은 메뉴 없이 전체 화면으로 엽니다.
+const DECK={intro:'과제 소개: 미국 상장사 실적 조회',roadmap:'로드맵: 미국 상장사 실적 조회'};
+function route(){let[h,qs]=location.hash.slice(1).split('?');h=h||'intro';const dk=h in DECK;document.body.classList.toggle('deck',dk);document.querySelectorAll('.dk').forEach(d=>d.classList.toggle('on',d.id==h));if(dk){lookupRoute();document.title=DECK[h];window.scrollTo({top:0,behavior:'instant'});return}if(!PAGES.some(v=>v[0]==h))h='lookup';const basic=h=='lookup';document.querySelector('.app').dataset.mode=basic?'basic':'ext';document.querySelectorAll('.modes a').forEach(a=>a.classList.toggle('on',a.dataset.m==(basic?'basic':'ext')));if(basic)lookupRoute(qs);else document.title='확장판: Anthropic IPO';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));window.scrollTo(0,0);if(!qs)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:!basic&&innerWidth<=820?document.getElementById(h).getBoundingClientRect().top+scrollY-14:0,behavior:'instant'})));if(h=='stock')pdraw();if(h=='slides')go(0)}
 addEventListener('hashchange',route);
 // video sources
 const VS=[['v3',`최신 · 기준일 2026-12-25 · OmniVoice 음성 · ${tc(D.vlen)}`,'video_v3.mp4']];

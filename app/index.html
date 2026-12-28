@@ -48,7 +48,133 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.doc{line-height:1.7}.doc table{margin:10px 0}.doc h1{font-size:26px}.doc h2{font-size:21px;margin-top:22px}
 .st{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border:2px solid #111;color:#111}
 </style>
-<div class="app"><aside><h1>미국 상장사 <br>실적 조회</h1><div class="modes"><a href="#lookup" data-m="basic"><b>기본</b>기업 실적 조회</a><a href="#home" data-m="ext"><b>확장판</b>Anthropic IPO</a></div><nav id="nav" aria-label="확장판 화면"></nav></aside><main>
+<style>
+/* 발표 화면 두 장: 과제 소개(#intro), 로드맵(#roadmap). 모든 규칙을 .dk 안에만 적용해 앱 화면과 섞이지 않게 합니다. */
+/* --u: 16:9 화면의 1%. 화면이 커지면 같이 커지고, 글자는 --t(24px)보다 작아지지 않습니다. */
+.dk{display:none;color-scheme:light;--u:min(1vw,1.7778vh);--t:max(24px,calc(1.5*var(--u)));--gap:max(16px,calc(1.7*var(--u)));--pad:calc(2.6*var(--u));--ink:#111;--paper:#FFFDF5;--y:#FFD23F;--p:#FF8FB4;--l:#B8F35A;--c:#4CC9F0;
+ min-height:100vh;min-height:100dvh;grid-template-rows:auto 1fr auto;background:var(--paper);color:var(--ink);font:500 var(--t)/1.4 Pretendard,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.dk.on{display:grid}.deck .app{display:none}
+.dk *{margin:0;padding:0}
+.dk header{background:var(--y);border-bottom:4px solid var(--ink);padding:calc(1.3*var(--u)) var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.dk h1{font-size:max(32px,calc(3.9*var(--u)));font-weight:900;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.dk nav{display:flex;gap:calc(.6*var(--u))}
+.dk nav a{font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap;background:var(--paper);border:3px solid var(--ink);padding:calc(.35*var(--u)) calc(.8*var(--u))}
+.dk nav a[aria-current],.dk nav a:hover{background:var(--ink);color:#fff}
+.dk a:focus-visible{outline:5px solid #1f6feb;outline-offset:3px}
+.dk .cols{display:grid;padding:var(--gap) var(--pad)}
+.dk ul{list-style:none}
+.dk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dk .arw{display:block;height:auto}
+.dk footer{padding:0 var(--pad) var(--gap)}
+/* 과제 소개 */
+#intro .cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--gap)}
+#intro h2{font-size:max(26px,calc(2.05*var(--u)));font-weight:900;line-height:1.25}
+#intro .left{display:grid;grid-template-rows:auto 1fr;gap:var(--gap)}
+#intro .box{border:4px solid var(--ink);padding:calc(1.3*var(--u)) calc(1.8*var(--u))}
+#intro .who{background:var(--c)}
+#intro .who li{font-size:max(24px,calc(1.9*var(--u)));font-weight:700;margin-top:calc(.35*var(--u))}
+#intro .pain{background:#fff;display:flex;flex-direction:column}
+#intro .pain ul{flex:1;display:flex;flex-direction:column;margin-top:calc(.5*var(--u))}
+#intro .pain li{font-size:max(24px,calc(1.7*var(--u)));flex:1 0 auto;display:flex;align-items:center;border-top:3px solid var(--ink);padding:calc(.45*var(--u)) 0}
+#intro .pain b{font-weight:900}
+#intro .change{background:var(--l);box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column}
+#intro .cmp{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:calc(1.6*var(--u));align-items:center;align-content:center;border-top:3px solid var(--ink);padding:calc(.7*var(--u)) 0}
+#intro .cmp:first-of-type{margin-top:calc(.9*var(--u))}
+#intro .cmp h3{grid-column:1/-1;font-size:max(24px,calc(1.8*var(--u)));font-weight:900;line-height:1.3}
+#intro .before{display:flex;align-items:center;gap:calc(1.2*var(--u))}
+#intro .before strong{font-size:max(44px,calc(4.4*var(--u)));font-weight:900;line-height:1;white-space:nowrap;letter-spacing:-.03em}
+#intro .cells{display:grid;grid-template-rows:repeat(3,max(16px,calc(1.45*var(--u))));grid-auto-flow:column;grid-auto-columns:max(16px,calc(1.45*var(--u)));gap:max(4px,calc(.32*var(--u)))}
+#intro .cells i{background:#fff;border:2px solid var(--ink)}
+#intro .arw{width:max(44px,calc(4.6*var(--u)))}
+#intro .after{font-size:max(84px,calc(9.4*var(--u)));font-weight:900;line-height:.95;transform:translateY(-.06em);white-space:nowrap;letter-spacing:-.04em}
+#intro .after small{font-size:.42em;letter-spacing:0;margin-left:.08em}
+/* 글꼴마다 위아래 여백이 달라서, 지원하는 브라우저에서는 숫자 높이만으로 가운데를 맞춥니다. */
+@supports (text-box:trim-both cap alphabetic){#intro .before strong,#intro .after{text-box:trim-both cap alphabetic}#intro .after{transform:none}}
+#intro footer{display:flex;align-items:center;justify-content:space-between;gap:var(--gap)}
+#intro .go{flex:none;display:inline-block;background:var(--ink);color:#fff;font-size:max(26px,calc(1.8*var(--u)));font-weight:900;text-decoration:none;padding:calc(.9*var(--u)) calc(2.2*var(--u));border:4px solid var(--ink)}
+#intro .go:hover{background:var(--y);color:var(--ink)}
+/* 로드맵: 시점 이름, 할 일, 달라지는 점의 높이를 세 칸이 똑같이 맞춥니다. */
+#roadmap .cols{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 1.15fr 1fr;column-gap:calc(.9*var(--u))}
+#roadmap .step{grid-row:1/-1;display:grid;grid-template-rows:subgrid;border:4px solid var(--ink);background:#fff}
+#roadmap .step>*{padding:calc(1.2*var(--u)) calc(1.7*var(--u))}
+#roadmap .week{--k:var(--p)}#roadmap .month{--k:var(--l)}#roadmap .quarter{--k:var(--c)}
+#roadmap h2{background:var(--ink);color:#fff;font-size:max(30px,calc(2.9*var(--u)));font-weight:900;line-height:1.2}
+#roadmap h3{font-size:var(--t);font-weight:700;line-height:1.4}
+#roadmap .todo p{font-size:max(28px,calc(3.15*var(--u)));font-weight:900;line-height:1.25;text-wrap:balance;letter-spacing:-.02em;margin-top:calc(.4*var(--u))}
+#roadmap .then{background:var(--k);border-top:4px solid var(--ink)}
+#roadmap .then p{font-size:max(24px,calc(2.3*var(--u)));font-weight:700;line-height:1.35;text-wrap:balance;margin-top:calc(.3*var(--u))}
+#roadmap .arw{grid-row:1/-1;align-self:center;width:max(34px,calc(3.1*var(--u)))}
+/* 세로 화면이나 좁은 창: 글자를 줄이지 않고 위에서 아래로 쌓습니다. */
+@media(max-width:1000px){.dk{--pad:20px}.dk nav{gap:8px}.dk nav a{padding:4px 10px}
+ #intro .cols{grid-template-columns:minmax(0,1fr)}#intro .box{padding:18px 20px}#intro .cmp{padding:14px 0}#intro footer{flex-direction:column;align-items:stretch;text-align:center}#intro .go{padding:14px 20px}
+ #roadmap .cols{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:12px}#roadmap .step{grid-row:auto;grid-template-rows:none}#roadmap .step>*{padding:14px 20px}#roadmap .arw{grid-row:auto;justify-self:center;transform:rotate(90deg)}}
+@media(max-width:560px){#intro .cells{display:none}}
+@media print{.dk *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<div class="dk" id="intro">
+<header><h1>이름만 넣으면 나오는 미국 상장사 3년 실적</h1><nav aria-label="화면 이동"><a href="#intro" aria-current="page">소개</a><a href="#lookup">실적 조회</a><a href="#roadmap">로드맵</a></nav></header>
+<div class="cols">
+  <div class="left">
+    <section class="box who">
+      <h2>누가 쓰나요</h2>
+      <ul><li>보고서를 작성하는 직장인</li><li>미국 주식에 관심 있는 사람들</li></ul>
+    </section>
+    <section class="box pain">
+      <h2>지금 불편한 점</h2>
+      <ul>
+        <li><span>공시 원문이 <b>영어</b>입니다</span></li>
+        <li><span>회사마다 매출 항목의 이름이 다릅니다 <b>(5가지)</b></span></li>
+        <li><span>숫자를 <b>옮겨 적고</b> 계산식을 직접 만듭니다</span></li>
+      </ul>
+    </section>
+  </div>
+  <section class="box change">
+    <h2>바뀌는 숫자</h2>
+    <p>회사 하나의 3년 실적을 엑셀로 정리할 때</p>
+    <div class="cmp">
+      <h3>손으로 옮겨 적는 숫자</h3>
+      <div class="before"><strong>18개</strong><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <svg class="arw" viewBox="0 0 60 44" aria-hidden="true"><path d="M0 15h32V0l28 22-28 22V29H0z" fill="#111"/></svg>
+      <div class="after"><span class="sr">에서 </span>0<small>개</small></div>
+    </div>
+    <div class="cmp">
+      <h3>직접 만드는 계산식</h3>
+      <div class="before"><strong>27개</strong><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <svg class="arw" viewBox="0 0 60 44" aria-hidden="true"><path d="M0 15h32V0l28 22-28 22V29H0z" fill="#111"/></svg>
+      <div class="after"><span class="sr">에서 </span>0<small>개</small></div>
+    </div>
+  </section>
+</div>
+<footer>
+  <p>기준: 앱이 만든 엔비디아 엑셀(6개 항목 × 3년), SEC 자료 5,463개 회사 (2026-12-28)</p>
+  <a class="go" href="#lookup">시연 시작</a>
+</footer>
+</div>
+<div class="dk" id="roadmap">
+<header><h1>손으로 하던 확인을 세 달 안에 자동으로</h1><nav aria-label="화면 이동"><a href="#intro">소개</a><a href="#lookup">실적 조회</a><a href="#roadmap" aria-current="page">로드맵</a></nav></header>
+<div class="cols">
+  <section class="step week">
+    <h2>일주일 뒤</h2>
+    <div class="todo"><h3>할 일</h3><p>빠진 한글 이름을 자동으로 찾아 채우기</p></div>
+    <div class="then"><h3>달라지는 점</h3><p>큰 회사 67곳도 한글 이름으로 바로 열립니다</p></div>
+  </section>
+  <svg class="arw" viewBox="0 0 60 44" aria-hidden="true"><path d="M0 15h32V0l28 22-28 22V29H0z" fill="#111"/></svg>
+  <section class="step month">
+    <h2>한 달 뒤</h2>
+    <div class="todo"><h3>할 일</h3><p>새 실적을 매주 자동으로 받아 검사하기</p></div>
+    <div class="then"><h3>달라지는 점</h3><p>손으로 대조하지 않아도 틀린 숫자를 미리 찾습니다</p></div>
+  </section>
+  <svg class="arw" viewBox="0 0 60 44" aria-hidden="true"><path d="M0 15h32V0l28 22-28 22V29H0z" fill="#111"/></svg>
+  <section class="step quarter">
+    <h2>세 달 뒤</h2>
+    <div class="todo"><h3>할 일</h3><p>확장판을 회사마다 자동으로 만들기</p></div>
+    <div class="then"><h3>달라지는 점</h3><p>지금 1곳뿐인 심층 분석을 다른 회사에서도 봅니다</p></div>
+  </section>
+</div>
+<footer><p>못 찾은 이유 1위: 등록되지 않은 한글 이름. 큰 회사: SEC 회사 목록의 앞쪽 500곳 (2026-12-28 점검)</p></footer>
+</div>
+
+<div class="app"><aside><h1>미국 상장사 <br>실적 조회</h1><div class="modes"><a href="#intro" data-m="intro"><b>소개</b>과제 소개</a><a href="#lookup" data-m="basic"><b>기본</b>기업 실적 조회</a><a href="#home" data-m="ext"><b>확장판</b>Anthropic IPO</a><a href="#roadmap" data-m="roadmap"><b>계획</b>로드맵</a></div><nav id="nav" aria-label="확장판 화면"></nav></aside><main>
 <div class="top" id="top"><b><span class="xt">확장판</span>Anthropic IPO</b><div class="strip"><span>매출 9M $33.2B</span><span>조정 OPM +12%</span><span>종가 $157.05</span><span>공모가 $83</span><span>기능 129건</span><span style="background:#111;color:#fff">환율 1,338.20원/USD</span></div></div>
 <style>
 .lk{font-size:17px;line-height:1.6}.lk h2{margin:0 0 6px}.lk .lead{font-size:19px;margin:0 0 20px;max-width:44em}
@@ -584,7 +710,9 @@ $('#srcs').innerHTML=[['SEC 424B4 투자설명서(2026-11-18)',D.sec],['SEC 공�
 // ---- dashboard additions ----
 const PAGES=[['home','대시보드'],['summary','핵심 요약'],['timeline','상장 일정'],['finance','손익'],['ipo','공모'],['stock','주가'],['valuation','계산기'],['models','모델'],['features','기능 DB','129'],['diagram','다이어그램'],['risks','리스크'],['slides','PPT 슬라이드','16'],['video','영상'],['excel','엑셀','7'],['docs','문서'],['files','결과물','9'],['sources','출처']];
 $('#nav').innerHTML=PAGES.map(([h,t,c])=>`<a href="#${h}">${t}${c?`<i>${c}</i>`:''}</a>`).join('');
-function route(){let[h,qs]=location.hash.slice(1).split('?');if(!PAGES.some(v=>v[0]==h))h='lookup';const basic=h=='lookup';document.querySelector('.app').dataset.mode=basic?'basic':'ext';document.querySelectorAll('.modes a').forEach(a=>a.classList.toggle('on',(a.dataset.m=='basic')==basic));if(basic)lookupRoute(qs);else document.title='확장판: Anthropic IPO';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));window.scrollTo(0,0);if(!qs)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:!basic&&innerWidth<=820?document.getElementById(h).getBoundingClientRect().top+scrollY-14:0,behavior:'instant'})));if(h=='stock')pdraw();if(h=='slides')go(0)}
+// 주소에 화면 이름이 없으면 과제 소개부터 보여 줍니다. 소개와 로드맵은 메뉴 없이 전체 화면으로 엽니다.
+const DECK={intro:'과제 소개: 미국 상장사 실적 조회',roadmap:'로드맵: 미국 상장사 실적 조회'};
+function route(){let[h,qs]=location.hash.slice(1).split('?');h=h||'intro';const dk=h in DECK;document.body.classList.toggle('deck',dk);document.querySelectorAll('.dk').forEach(d=>d.classList.toggle('on',d.id==h));if(dk){lookupRoute();document.title=DECK[h];window.scrollTo({top:0,behavior:'instant'});return}if(!PAGES.some(v=>v[0]==h))h='lookup';const basic=h=='lookup';document.querySelector('.app').dataset.mode=basic?'basic':'ext';document.querySelectorAll('.modes a').forEach(a=>a.classList.toggle('on',a.dataset.m==(basic?'basic':'ext')));if(basic)lookupRoute(qs);else document.title='확장판: Anthropic IPO';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==h));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));window.scrollTo(0,0);if(!qs)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:!basic&&innerWidth<=820?document.getElementById(h).getBoundingClientRect().top+scrollY-14:0,behavior:'instant'})));if(h=='stock')pdraw();if(h=='slides')go(0)}
 addEventListener('hashchange',route);
 // video sources
 const VS=[['v3',`최신 · 기준일 2026-12-25 · OmniVoice 음성 · ${tc(D.vlen)}`,'video_v3.mp4']];

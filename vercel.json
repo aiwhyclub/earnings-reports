@@ -3,5 +3,9 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "app"
+  "outputDirectory": "app",
+  "redirects": [
+    { "source": "/intro.html", "destination": "/#intro", "permanent": false },
+    { "source": "/roadmap.html", "destination": "/#roadmap", "permanent": false }
+  ]
 }

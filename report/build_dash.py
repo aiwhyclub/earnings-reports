@@ -92,6 +92,6 @@ open('/home/claude/app/report.html','w',encoding='utf-8').write(rp)
 D=dict(slide_krw=slide_krw,fx=FX,periods=PERIODS,IS=IS,kpi=KPI,offer=OFFER,priv=PRIVATE,prices=PRICES,yahoo=YAHOO,timeline=TIMELINE,feats=[list(f) for f in F],src=SRC,
   scenes=scenes,sb=sb,slides=slide_titles,sec=SEC_URL,fwp=FWP_URL,sheets=sheets,docs=docs,files=FILES,v2=V2,vlen=round(t,1))
 LOOKUP=open('lookup.html',encoding='utf-8').read().replace('/*XLSX*/',open('lookup_xlsx.js',encoding='utf-8').read())
-html=open('dash_template.html',encoding='utf-8').read().replace('<!--LOOKUP-->',LOOKUP).replace('<!--KRW-->',KJS).replace('/*DATA*/',json.dumps(D,ensure_ascii=False).replace('</','<\\/'))
+html=open('dash_template.html',encoding='utf-8').read().replace('<!--DECK-->',open('deck.html',encoding='utf-8').read()).replace('<!--LOOKUP-->',LOOKUP).replace('<!--KRW-->',KJS).replace('/*DATA*/',json.dumps(D,ensure_ascii=False).replace('</','<\\/'))
 open('/home/claude/app/index.html','w',encoding='utf-8').write(html)
 print(len(html),'v2' if V2 else 'v1',round(t,1),[ (s['name'],len(s['rows']),s['formulas']) for s in sheets])
