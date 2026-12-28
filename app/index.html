@@ -66,7 +66,7 @@ aside nav a.on{background:var(--y);color:#111;border-color:#fff;box-shadow:3px 3
 .lk .chips button{min-height:44px;font-size:16px;font-weight:700;padding:0 14px;border-width:2px;box-shadow:none}.lk .chips button:hover{background:#111;color:#fff}
 .lk ul.sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:0;list-style:none;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 #111;max-height:420px;overflow:auto}
 .lk ul.sug li{display:flex;align-items:center;gap:12px;padding:11px 16px;min-height:52px;cursor:pointer;border-bottom:1px solid #ddd}.lk ul.sug li:last-child{border:0}
-.lk ul.sug li.on,.lk ul.sug li:hover{background:var(--y)}.lk ul.sug li span{flex:1;font-weight:700}.lk ul.sug li small{display:block;font-size:14px;font-weight:500;color:#444}
+.lk ul.sug li.hd{min-height:0;padding:10px 16px;background:#111;color:#fff;font-weight:700;font-size:16px;cursor:default}.lk ul.sug li.on,.lk ul.sug li[data-i]:hover{background:var(--y)}.lk ul.sug li span{flex:1;font-weight:700}.lk ul.sug li small{display:block;font-size:14px;font-weight:500;color:#444}
 .lk .tk{font-size:14px;font-weight:900;border:2px solid #111;background:#fff;color:#111;padding:2px 8px;white-space:nowrap}
 .lk .msg{margin-top:22px;padding:20px 22px;background:var(--card);border:3px solid var(--ink)}.lk .msg h3{font-size:22px;margin-bottom:8px}.lk .msg p{margin:0 0 10px;max-width:46em}
 .lk .intro{display:grid;grid-template-columns:3fr 2fr;gap:22px;margin-top:28px}.lk ol.how{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
@@ -123,8 +123,54 @@ const ym=e=>`${e.slice(0,4)}년 ${+e.slice(5,7)}월`;
 let IDX=null,wait=null;
 const norm=s=>String(s||'').toLowerCase().replace(/[\s.,'’"&\-_/()]/g,''),core=n=>n.replace(/(inc|incorporated|corp|corporation|company|co|ltd|limited|plc|holdings?|group|pbc|nv|sa|new|de)+$/,'');
 const load=()=>wait||(wait=fetch('data/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{IDX=j;j.list=j.list.map((a,i)=>{const t=a[0].split(' '),ko=a[4]||[];return{t,name:a[1],cik:a[2],has:a[3]||t[0]=='ANT',ko:ko[0]||'',i,n:norm(a[1]),tn:t.map(norm),k:[...ko,...(ko[0]||'').split(/[()]/)].map(norm).filter(Boolean)}});return j}).catch(e=>{wait=null;throw e}));
-function search(q,lim=8){const k=norm(q);if(!k||!IDX)return[];const o=[];for(const c of IDX.list){let s=0;if(c.tn.includes(k))s=100;else if(c.k.includes(k))s=98;else if(c.n==k||core(c.n)==k)s=95;else if(c.k.some(x=>x.startsWith(k)))s=80;else if(k.length>1&&c.n.startsWith(k))s=70;else if(k.length>1&&c.tn.some(x=>x.startsWith(k)))s=55;else if(k.length>1&&c.k.some(x=>x.includes(k)))s=50;else if(k.length>2&&c.n.includes(k))s=40;if(s)o.push([s-(c.has?0:15),s,c])}o.sort((a,b)=>b[0]-a[0]||a[2].i-b[2].i);return o.slice(0,lim).map(x=>({...x[2],exact:x[1]>=95}))}
+function find(q,lim=8){const k=norm(q);if(!k||!IDX)return[];const o=[];for(const c of IDX.list){let s=0;if(c.tn.includes(k))s=100;else if(c.k.includes(k))s=98;else if(c.n==k||core(c.n)==k)s=95;else if(c.k.some(x=>x.startsWith(k)))s=80;else if(k.length>1&&c.n.startsWith(k))s=70;else if(k.length>1&&c.tn.some(x=>x.startsWith(k)))s=55;else if(k.length>1&&c.k.some(x=>x.includes(k)))s=50;else if(k.length>2&&c.n.includes(k))s=40;if(s)o.push([s-(c.has?0:15),s,c,s==80?Math.max(...c.k.filter(x=>x.startsWith(k)).map(x=>k.length/x.length)):s==70?k.length/core(c.n).length:0])}o.sort((a,b)=>b[0]-a[0]||a[2].i-b[2].i);return o.slice(0,lim).map(x=>({...x[2],s:x[1],exact:x[1]>=95,near:x[3]>=.7}))}
 const label=c=>c.ko||c.name;
+// 입력을 있는 그대로 찾고, 없으면 덧붙인 말과 기호를 빼거나 한/영 자판을 바꿔서 다시 찾습니다.
+const NOISE=/(실적|주가|주식|종목|매출액?|영업이익|순이익|재무제표|재무|엑셀|차트|그래프|티커|회사|기업|본사|최근|연간|작년|올해|내년|배당|시총|시가총액|전망|분석|정보|조회|검색|\d+\s*(개년|년치?|분기)|알려\s*(줘|주세요)|보여\s*(줘|주세요)|찾아\s*(줘|주세요)|어때|얼마|궁금해?|해줘|stocks?|shares?|price|earnings?|revenue|ticker|financials?|results?|10-?k)/gi;
+const TAIL=/\s*(코퍼레이션|코포레이션|인코퍼레이티드|주식회사|컴퍼니[스즈]?|그룹|홀딩스|인터내셔널|테크놀[로러]지[스즈]?|커뮤니케이션[스즈]?|시스템[스즈]?|파마슈티컬[스즈]?|플랫폼[스즈]?|네트(?:웍|워크)[스즈]?|엔터테인먼트|인터랙티브|사이언스[스즈]?|인더스트리[스즈]?|모터스|스토어[스즈]?|닷컴|\.com|US)$/i; // 회사 이름 뒤에 붙는 말
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JONG=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'],
+ MIX={ㄳ:'ㄱㅅ',ㄵ:'ㄴㅈ',ㄶ:'ㄴㅎ',ㄺ:'ㄹㄱ',ㄻ:'ㄹㅁ',ㄼ:'ㄹㅂ',ㄽ:'ㄹㅅ',ㄾ:'ㄹㅌ',ㄿ:'ㄹㅍ',ㅀ:'ㄹㅎ',ㅄ:'ㅂㅅ',ㅘ:'ㅗㅏ',ㅙ:'ㅗㅐ',ㅚ:'ㅗㅣ',ㅝ:'ㅜㅓ',ㅞ:'ㅜㅔ',ㅟ:'ㅜㅣ',ㅢ:'ㅡㅣ'},UNMIX=Object.fromEntries(Object.entries(MIX).map(([a,b])=>[b,a]));
+const KEY=Object.fromEntries([...'rRseEfaqQtTdwWczxvgkoiOjpuPhynbml'].map((k,i)=>[k,'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅛㅜㅠㅡㅣ'[i]])),YEK=Object.fromEntries(Object.entries(KEY).map(([a,b])=>[b,a]));
+const jamo=s=>[...s].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n<0||n>11171?c:CHO[n/588|0]+JUNG[(n%588)/28|0]+JONG[n%28]}).join(''); // 앤 -> ㅇㅐㄴ
+function toKo(q){ // 영어 자판으로 친 한글: dovmf -> 애플
+ const j=[...q].map(c=>KEY[c]||KEY[c.toLowerCase()]||c),V=c=>JUNG.includes(c),C=c=>c&&CHO.includes(c);let o='',i=0;
+ while(i<j.length){if(!C(j[i])||!j[i+1]||!V(j[i+1]))return'';const a=CHO.indexOf(j[i++]);let v=j[i++];if(j[i]&&UNMIX[v+j[i]])v=UNMIX[v+j[i++]];let t='';const free=k=>C(j[k])&&!(j[k+1]&&V(j[k+1]));
+  if(free(i)&&JONG.includes(j[i])){t=j[i++];if(free(i)&&UNMIX[t+j[i]])t=UNMIX[t+j[i++]]}o+=String.fromCharCode(0xAC00+(a*21+JUNG.indexOf(v))*28+JONG.indexOf(t))}return o}
+const toEn=q=>[...jamo(q)].map(c=>[...(MIX[c]||c)].map(x=>YEK[x]||x).join('')).join(''); // 한글 자판으로 친 영어: ㅜㅍㅇㅁ -> nvda
+function readings(q){const o=[q],add=x=>{x=x.trim();if(x&&norm(x)&&!o.includes(x))o.push(x)};
+ const a=q.replace(/^\s*더\s+(?=[가-힣])/,'').replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^\s*(nasdaq|nyse|amex|나스닥|뉴욕)\s*[:：]\s*/i,'').replace(/[$#@"“”'‘’?!~]/g,' ').replace(/\.(us|o|n|nas|nys)\s*$/i,'');add(a);
+ const b=a.replace(/\(.*?\)/g,' ');add(b);const c=b.replace(NOISE,' ').replace(/\s+(의|은|는|이|가|를|을)(?=\s|$)/g,' ');add(c);add(c.replace(/([가-힣]{2,})(의|은|는|이|가|를|을|사)\s*$/,'$1'));
+ for(let x=c.trim(),y;(y=x.replace(TAIL,'').trim())!=x&&(y.length>1||/[가-힣]/.test(y));x=y)add(y);
+ for(const x of[c.replace(/\s/g,'')]){if(/^[a-z]{3,}$/i.test(x))add(toKo(x));else if(/[ㄱ-ㅣ가-힣]/.test(x)&&!/[a-z0-9]/i.test(x)){const e=toEn(x);if(/^[a-z]+$/i.test(e)&&/[ㄱ-ㅣ]/.test(x))add(e)}}
+ return o}
+function search(q,lim=8){let first=[];for(const x of readings(q)){const r=find(x,lim);if(r[0]&&r[0].exact)return r;if(!first.length)first=r}return first}
+// 소리로 찾기: 이름표에 없는 회사는 한글 발음과 영어 이름을 같은 소리 묶음(K T P S J N M R H, 모음 a)으로 바꿔 비교합니다. 넷기어 = NETGEAR
+const INI='KKNTTRMPPSS_JJJKTPH',FIN='_KKKNNNTRKMPSTPHMPPTTNTTKTPH';
+const koS=s=>{let o='';for(const c of s){const n=c.charCodeAt(0)-0xAC00;if(n<0||n>11171){if(/[a-z]/i.test(c))o+=enS(c);continue}const i=INI[n/588|0],v=(n%588)/28|0,f=FIN[n%28];if(i!='_'&&!(i=='R'&&o.endsWith('R')))o+=i;if(v!=18)o+='a';if(f!='_')o+=f}return o.replace(/a+/g,'a')};
+const enS=w=>w.toLowerCase().replace(/[^a-z]/g,'').replace(/(.)\1/g,'$1').replace(/tion|sion/g,'san').replace(/tech/g,'tek').replace(/sch/g,'sk').replace(/ph/g,'f').replace(/sh/g,'S').replace(/th/g,'S').replace(/ch/g,'J').replace(/ck/g,'K').replace(/gh/g,'').replace(/qu/g,'Ka').replace(/x/g,'KS').replace(/c(?=[eiy])/g,'S').replace(/g(?=[eiy])/g,'G').replace(/e$/,'').replace(/ng/g,'N').replace(/[ckqg]/g,'K').replace(/[bpvf]/g,'P').replace(/[dt]/g,'T').replace(/[lr]/g,'R').replace(/s/g,'S').replace(/[jz]/g,'J').replace(/m/g,'M').replace(/n/g,'N').replace(/h/g,'H').replace(/[aeiouwy]+/g,'a').replace(/G/g,'K').replace(/([KTPSJNMRH])\1/g,'$1');
+const DEL={a:.25,R:.45,H:.45,T:.8,S:.8},PAIR={ST:.5,TS:.5,SJ:.5,JS:.5,KJ:.5,JK:.5,TJ:.5,JT:.5,MN:.6,NM:.6,PH:.6,HP:.6};
+const del=c=>DEL[c]||1,sub=(a,b)=>a==b?0:a=='a'||b=='a'?1:PAIR[a+b]||1;
+function pd(a,b,max){let p=[0];for(let j=1;j<=b.length;j++)p[j]=p[j-1]+del(b[j-1]);for(let i=1;i<=a.length;i++){const c=[p[0]+del(a[i-1])];let lo=c[0];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+del(a[i-1]),c[j-1]+del(b[j-1]),p[j-1]+sub(a[i-1],b[j-1]));lo=Math.min(lo,c[j])}if(lo>max)return 9;p=c}return p[b.length]}
+const DROP=/^(inc|corp|co|ltd|plc|llc|lp|sa|nv|ag|se|the|group|holdings?|company|corporation|limited|incorporated|de|new|adr|ca|md|nj|ny|ohio|oh|mo|pa)$/i;
+function sound(q,lim=3){const ks=[...new Set(readings(q).filter(x=>/[가-힣]/.test(x)).map(x=>koS(x.replace(/\s/g,''))))].filter(k=>k.length<26&&k.replace(/a/g,'').length>2);if(!ks.length)return[];const o=[];
+ for(const c of IDX.list){if(!c.v){const w=c.name.replace(/\/.*$/,'').split(/[\s,.\-&]+/).filter(x=>x&&!DROP.test(x)),v=new Set();for(let n=1;n<=Math.min(4,w.length);n++)v.add(enS(w.slice(0,n).join('')));c.v=[...v].filter(x=>x.replace(/a/g,'').length>1)}
+  let d=9;for(const k of ks){const n=k.replace(/a/g,'').length,m=.1*n+.05+(n>4?.1:0);for(const v of c.v)if(Math.abs(v.length-k.length)<5){const x=pd(k,v,m);if(x<=m)d=Math.min(d,x/n)}}
+  if(d<9)o.push([d+(c.has?0:.03)+Math.min(c.i,4000)/6e4,c])}
+ return o.sort((a,b)=>a[0]-b[0]).slice(0,lim).map(x=>x[1])}
+// SEC 목록에 없는 유명 회사와, 회사가 아닌 말. 엉뚱한 회사를 추천하지 않고 이유를 알려 줍니다.
+const OUT={co:'삼성전자 삼성 삼성바이오로직스 삼성SDI 삼성전기 삼성물산 삼성생명 현대자동차 현대차 현대 기아 기아차 현대모비스 LG전자 LG LG화학 LG에너지솔루션 LG생활건강 네이버 카카오 카카오뱅크 카카오페이 셀트리온 에코프로 에코프로비엠 포스코퓨처엠 한화에어로스페이스 한화오션 두산에너빌리티 HD현대중공업 HMM 대한항공 아모레퍼시픽 CJ제일제당 롯데 신세계 이마트 농심 오리온 배달의민족 우아한형제들 토스 비바리퍼블리카 당근 당근마켓 야놀자 무신사 컬리 마켓컬리 두나무 업비트 텐센트 닌텐도 LVMH 루이비통 지멘스 폭스바겐 BMW 네슬레 로슈 로레알 에르메스 에어버스 아디다스 포르쉐 파나소닉 화웨이 틱톡 바이트댄스 오픈AI OpenAI 챗GPT 스트라이프 데이터브릭스'.split(' ').map(norm),no:'비트코인 이더리움 리플 도지코인 코스피 코스닥 나스닥지수 나스닥100 다우지수 S&P500 환율 금값 금 유가 금리'.split(' ').map(norm)};
+const outOf=q=>{const k=readings(q).map(norm);return k.some(x=>OUT.co.includes(x))?'co':k.some(x=>OUT.no.includes(x))?'no':''};
+// 화면에 보여 줄 목록: 이름 중간에만 걸린 결과뿐이면, 글자가 비슷한 회사를 앞에 둡니다.
+function offer(q,lim=8){const r=search(q,lim);if(r[0]&&r[0].s>50)return r;let g=guess(q);if(!g.length&&!outOf(q))g=sound(q);return[...g,...r.filter(c=>!g.some(x=>x.cik==c.cik))].slice(0,lim)}
+// 글자가 조금 틀렸을 때의 추천. 한글은 자모(ㅇㅐㄴ) 단위로 비교합니다. 바로 열지 않고 사용자가 고르게 합니다.
+function dist(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p2=[],p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){const k=a[i-1]==b[j-1]?0:1;c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+k);if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])c[j]=Math.min(c[j],p2[j-2]+1);lo=Math.min(lo,c[j])}if(lo>max)return max+1;p2=p;p=c}return p[b.length]}
+function guess(q,lim=4){if(!IDX)return[];const best=new Map();
+ const w=q.trim().split(/\s+/);if(w.length>1&&norm(w[0]).length>1)for(const c of find(w[0],3))if(c.exact)best.set(IDX.list[c.i],500); // 첫 단어가 회사 이름인 경우(예: 테슬라 모델Y)
+ for(const x of readings(q)){const ko=/[가-힣]/.test(x),k=ko?jamo(norm(x)):norm(x);if(k.length<(ko?5:4)||k.length>30)continue;const max=Math.min(3,Math.max(1,Math.floor(k.length/5)));
+  for(const c of IDX.list){if(!c.w){const f=c.name.toLowerCase().split(/[\s,]+/).map(norm).filter(Boolean);c.w=[...new Set([core(c.n),f[0],(f[0]||'')+(f[1]||'')])].filter(w=>w.length>3);c.j=c.k.filter(w=>/[가-힣]/.test(w)).map(jamo)}
+   let d=9;for(const w of ko?c.j:[...c.w,...c.k.filter(w=>/^[a-z]{4,}$/.test(w)),...(k.length==4?c.tn.filter(t=>t.length==4&&[...t].sort().join('')==[...k].sort().join('')):[])])d=Math.min(d,dist(k,w,max));
+   if(d<=max){const s=d*1000+(c.ko?0:300)+(c.has?0:200)+Math.min(c.i,2000)/20;if(!(best.get(c)<=s))best.set(c,s)}}}
+ return[...best].sort((a,b)=>a[1]-b[1]).slice(0,lim).map(x=>x[0])}
 // ---------- 결과 가져오기 ----------
 async function getData(c){
  if(c.t[0]=='ANT'){const I=D.IS,g=k=>I[k].slice(0,3).map(v=>v*1e6);return{c:'USD',ant:1,p:['2023','2024','2025'].map(y=>[y+'-01-01',y+'-12-31',null]),m:{revenue:g('매출(Revenue)'),operating:g('영업손실'),net:g('순손실'),cashflow:[null,null,null],research:[null,null,null],eps:[null,null,null]},t:{}}}
@@ -170,24 +216,26 @@ let turn=0;
 async function show(t){const me=++turn;$('#lki').hidden=true;$('#lko').innerHTML='<div class="msg"><h3>실적을 불러오는 중입니다</h3></div>';
  try{await load();const c=IDX.list.find(x=>x.t.includes(t));if(!c)return $('#lkq').value=t,msg('회사를 찾지 못했습니다',`<p>‘${esc(t)}’ 티커가 목록에 없습니다. 회사 이름으로 다시 찾아 보세요.</p>`);
   $('#lkq').value=label(c);const d=c.has?await getData(c):null;if(me!=turn)return;
-  if(!d)return msg(`${esc(label(c))}의 연간 실적이 아직 없습니다`,`<p>SEC 데이터에 이 회사의 1년치 실적이 없습니다. 최근에 상장해 연간 보고서를 아직 내지 않았거나, 펀드처럼 매출을 보고하지 않는 곳일 수 있습니다.</p><p><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.cik}" target="_blank" rel="noopener">SEC에 낸 문서 직접 보기</a></p>`);
+  if(!d)return msg(`${esc(label(c))}의 연간 실적이 아직 없습니다`,`<p>SEC 데이터에 이 회사의 1년치 실적이 없습니다. 최근에 상장했거나, 펀드이거나, 국제회계기준(IFRS)으로 보고하는 해외 회사일 수 있습니다. 해외 회사는 일부만 넣었습니다.</p><p><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.cik}" target="_blank" rel="noopener">SEC에 낸 문서 직접 보기</a></p>`);
   draw(c,d);if(innerWidth<900||scrollY>200)$('#lko').scrollIntoView({block:'start'})
  }catch(e){if(me==turn)msg('자료를 불러오지 못했습니다','<p>인터넷 연결을 확인하고 다시 눌러 주세요.</p>')}}
 // ---------- 입력 ----------
 const Q=$('#lkq'),S=$('#lks');let act=-1,cur=[];
 const close=()=>{S.hidden=true;act=-1;Q.setAttribute('aria-expanded','false');Q.removeAttribute('aria-activedescendant')};
 const pick=c=>{close();Q.blur();const h=`#lookup?t=${encodeURIComponent(c.t[0])}`;if(location.hash==h)show(c.t[0]);else location.hash=h};
-function sug(){cur=search(Q.value);act=-1;if(!cur.length)return close();S.innerHTML=cur.map((c,i)=>`<li role="option" id="lk${i}" data-i="${i}"><span>${esc(label(c))}${c.ko?`<small>${esc(c.name)}</small>`:''}${c.has?'':'<small>연간 실적 없음</small>'}</span><i class="tk" style="font-style:normal">${esc(c.t[0])}</i></li>`).join('');S.hidden=false;Q.setAttribute('aria-expanded','true')}
+function sug(){cur=offer(Q.value);act=-1;let hd='';if(cur.length&&cur[0].s==null)hd='<li class="hd" role="presentation">혹시 이 회사를 찾으세요?</li>';if(!cur.length)return close();S.innerHTML=hd+cur.map((c,i)=>`<li role="option" id="lk${i}" data-i="${i}"><span>${esc(label(c))}${c.ko?`<small>${esc(c.name)}</small>`:''}${c.has?'':'<small>연간 실적 없음</small>'}</span><i class="tk" style="font-style:normal">${esc(c.t[0])}</i></li>`).join('');S.hidden=false;Q.setAttribute('aria-expanded','true')}
 Q.addEventListener('focus',()=>{load().catch(()=>{});Q.select()});
 Q.addEventListener('input',()=>load().then(sug).catch(()=>{}));
-Q.addEventListener('keydown',e=>{if(e.key=='Escape')return close();if((e.key=='ArrowDown'||e.key=='ArrowUp')&&!S.hidden){e.preventDefault();act=(act+(e.key=='ArrowDown'?1:-1)+cur.length)%cur.length;[...S.children].forEach((l,i)=>{l.classList.toggle('on',i==act);l.setAttribute('aria-selected',i==act)});S.children[act].scrollIntoView({block:'nearest'});Q.setAttribute('aria-activedescendant','lk'+act)}});
-S.addEventListener('mousedown',e=>{e.preventDefault();const l=e.target.closest('li');if(l)pick(cur[+l.dataset.i])});
+Q.addEventListener('keydown',e=>{if(e.key=='Escape')return close();if((e.key=='ArrowDown'||e.key=='ArrowUp')&&!S.hidden){e.preventDefault();act=(act+(e.key=='ArrowDown'?1:-1)+cur.length)%cur.length;const L=[...S.querySelectorAll('[role=option]')];L.forEach((l,i)=>{l.classList.toggle('on',i==act);l.setAttribute('aria-selected',i==act)});L[act].scrollIntoView({block:'nearest'});Q.setAttribute('aria-activedescendant','lk'+act)}});
+S.addEventListener('mousedown',e=>{e.preventDefault();const l=e.target.closest('li[data-i]');if(l)pick(cur[+l.dataset.i])});
 document.addEventListener('click',e=>{if(!e.target.closest('.lk .box'))close()});
 $('#lkf').addEventListener('submit',async e=>{e.preventDefault();if(act>=0)return pick(cur[act]);const q=Q.value.trim();if(!q){Q.focus();return}
  try{await load()}catch(_){return msg('자료를 불러오지 못했습니다','<p>인터넷 연결을 확인하고 다시 눌러 주세요.</p>')}
- const r=search(q,6);close();if(r[0]&&(r[0].exact||r.length==1))return pick(r[0]);$('#lki').hidden=true;
- if(r.length)return msg('이 중에 찾는 회사가 있나요?',`<p>‘${esc(q)}’(으)로 찾은 회사입니다.</p>`,r);
- msg('회사를 찾지 못했습니다',`<p>‘${esc(q)}’에 맞는 회사가 없습니다. 철자를 확인하거나 영어 이름, 티커로 찾아 보세요.</p><p>미국 증권거래위원회(SEC)에 보고하는 회사만 나옵니다. 삼성전자, 네이버처럼 미국에 상장하지 않은 회사는 나오지 않습니다.</p>`)});
+ const r=offer(q,6);close();if(r[0]&&(r[0].exact||r.length==1&&r[0].near))return pick(r[0]);$('#lki').hidden=true;const no=outOf(q);
+ if(no=='no')return msg('회사 이름을 넣어 주세요',`<p>‘${esc(q)}’은(는) 회사가 아니어서 실적이 없습니다. 예: 애플, 테슬라, 코인베이스</p>`);
+ if(no=='co')return msg(`${esc(q)}: 미국 상장사 목록에 없습니다`,`<p>한국 등 다른 나라에만 상장했거나 아직 상장하지 않은 회사라서 미국 증권거래위원회(SEC)에 연간 실적을 내지 않습니다.</p>${r.length?'<p>이름이 비슷한 미국 상장사는 아래와 같습니다. 다른 회사입니다.</p>':''}`,r);
+ if(r.length)return msg(r.length>1?'이 중에 찾는 회사가 있나요?':'혹시 이 회사를 찾으세요?',`<p>${r[0].s==null?`‘${esc(q)}’에 정확히 맞는 회사가 없어 글자나 소리가 비슷한 이름을 찾았습니다.`:`이름에 ‘${esc(q)}’이(가) 들어간 회사입니다.`} 다른 회사일 수 있으니 이름을 확인하고 골라 주세요.</p>`,r);
+ msg('회사를 찾지 못했습니다',`<p>‘${esc(q.slice(0,40))}’에 맞는 회사가 없습니다. 철자를 확인하거나 영어 이름, 티커로 찾아 보세요.</p><p>미국 증권거래위원회(SEC)에 보고하는 회사만 나옵니다. 삼성전자, 네이버처럼 미국에 상장하지 않은 회사는 나오지 않습니다.</p>`)});
 $('#lkc').insertAdjacentHTML('beforeend',[['AAPL','애플'],['NVDA','엔비디아'],['TSLA','테슬라'],['MSFT','마이크로소프트'],['CPNG','쿠팡'],['ANT','앤트로픽(확장판)']].map(([t,n])=>`<button type="button" data-t="${t}">${n}</button>`).join(''));
 document.querySelector('.lk').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)pick({t:[b.dataset.t]})});
 window.lookupRoute=q=>{const t=new URLSearchParams(q||'').get('t');if(t&&/^[A-Za-z0-9.\-]{1,12}$/.test(t))show(t.toUpperCase());else{turn++;$('#lko').innerHTML='';$('#lki').hidden=false;Q.value='';document.title='미국 상장사 실적 조회'}};
@@ -243,7 +291,7 @@ async function saveXlsx(c,d,src){const blob=buildXlsx(c,d,src),name=`${label(c).
   try{await D2.save({filename:name,data:blob})}catch(e){const m=DLMSG[e&&e.code];m==null?dlNote('이 화면에서는 파일을 저장하지 못했습니다.',web):dlNote(m)}return}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 
-window.__lk={search,load,xlsx:(c,d,s)=>buildXlsx(c,d,s),get:getData};
+window.__lk={search,guess,sound,outOf,offer,readings,load,xlsx:(c,d,s)=>buildXlsx(c,d,s),get:getData};
 })();
 </script>
 

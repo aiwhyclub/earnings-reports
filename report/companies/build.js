@@ -46,7 +46,10 @@ function clean(tags) {
     if (strong(f)) return f;
     const pl = facts(PL).find(x => strong(x) && same(x, f)), nci = facts(NCI).find(x => strong(x) && same(x, f)), nic = facts(NIC).find(x => strong(x) && same(x, f));
     if (pl && nci) return { ...pl, val: pl.val - nci.val };                                   // 정의: 전체 순이익 - 소수주주 몫
-    if (pl && (!nic || Math.abs(pl.val - f.val) <= Math.abs(pl.val) * 0.005)) return pl;
+    // 안내문 값이 전체 순이익을 반올림한 값이면 정확한 값(전체 순이익)을 씁니다.
+    if (pl && Math.abs(pl.val - f.val) <= Math.max(unitOf(f.val) / 2, Math.abs(pl.val) * 0.0005)) return pl;
+    // 그보다 다르면 소수주주 몫이 빠진 값일 수 있어 안내문 값을 쓰고 표시를 남깁니다. 0.5~1.5배를 벗어나면 단위나 연도가 잘못 적힌 값입니다.
+    if (pl && !nic) { const r = f.val / pl.val; return r > 0.5 && r < 1.5 ? { ...f, accn: pl.accn, weak: 1 } : pl; }
     // 순이익 = 포괄손익 - 기타포괄손익. 안내문 값과 1% 안에서 맞을 때만 정확한 값으로 바꿉니다.
     const ci = facts(CI).find(x => strong(x) && same(x, f)), oci = facts(OCI).find(x => strong(x) && same(x, f));
     if (ci && oci && Math.abs(ci.val - oci.val - f.val) <= Math.abs(f.val) * 0.01) return { ...ci, val: ci.val - oci.val };
@@ -55,6 +58,12 @@ function clean(tags) {
     if (nic) return Math.abs(f.val - nic.val) <= Math.abs(nic.val) * 0.15 ? { ...f, accn: nic.accn, weak: 1 } : { ...nic, weak: 1 }; // 단위 실수 등으로 크게 다르면 연간 보고서 값
     return { ...f, weak: 1 };
   });
+  // 지배주주 순이익이 없는 연도는 전체 순이익에서 소수주주 몫을 빼서 채웁니다.
+  if (tags[PL] && tags[NCI]) for (const pl of facts(PL)) {
+    if (!strong(pl) || facts(NI).some(x => same(x, pl))) continue;
+    const nci = facts(NCI).find(x => strong(x) && same(x, pl)); if (!nci) continue;
+    (tags[NI] = tags[NI] || { units: { USD: [] } }).units.USD.push({ ...pl, val: pl.val - nci.val });
+  }
   delete tags[NCI]; delete tags[CI]; delete tags[OCI];
   // 결산 월이 다른 '최근 12개월' 값 제거: 가장 많은 항목이 모이는 결산일(월·일)만 남깁니다.
   const n = {}; for (const [t, x] of Object.entries(tags)) for (const u of Object.values(x.units)) for (const f of u) { const k = doy(f.end); n[k] = (n[k] || 0) + 1; }
@@ -65,6 +74,7 @@ function clean(tags) {
   for (const t of rev) if (tags[t]) for (const u of Object.keys(tags[t].units)) tags[t].units[u] = tags[t].units[u].filter(f => strong(f) || !rev.some(o => o !== t && facts(o).some(g => strong(g) && same(g, f))));
   return tags;
 }
+const unitOf = v => { const t = String(Math.abs(Math.round(v))), z = t.length - t.replace(/0+$/, '').length; return 10 ** z; }; // 반올림 단위(예: 82,300,000 -> 100,000)
 const digits = v => String(Math.abs(v)).replace(/0+$/, '').length; // 유효숫자 개수
 const doy = d => { const t = new Date(d); return Math.round((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5); };
 const near = (a, b) => { const d = Math.abs(a - b); return Math.min(d, 365 - d) <= 12; };
