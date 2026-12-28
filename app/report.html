@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anthropic(ANT) IPO · Claude 2026 인터랙티브 리포트</title>
+<style>
+:root{--ink:#111;--bg:#FFFDF5;--y:#FFD23F;--p:#FF6B9D;--c:#4CC9F0;--l:#B8F35A;--v:#A78BFA;--o:#FF9F43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+.nb{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px;margin-bottom:22px}
+h1{font-size:30px;margin:0 0 6px}h2{margin:0 0 12px;font-size:22px}.muted{color:#444;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tab{border:3px solid var(--ink);background:#fff;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:4px 4px 0 var(--ink);font-size:15px}
+.tab[aria-selected=true]{background:var(--y);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.tab:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.kpi{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px}.kpi b{display:block;font-size:30px}.kpi span{font-size:14px}
+.btn{border:3px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink);font-size:14px}
+.btn.on{background:var(--p)}
+svg text{font-family:inherit}.tip{position:fixed;pointer-events:none;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:6px 10px;font-weight:700;font-size:13px;display:none}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:2px solid var(--ink);padding:6px 8px;text-align:left}th{background:var(--y)}
+.chip{display:inline-block;border:2px solid var(--ink);padding:1px 7px;font-size:12px;font-weight:700}
+label{font-weight:700}input[type=range]{width:100%;accent-color:#111}select,input[type=search]{border:3px solid var(--ink);padding:8px;font-size:14px;font-family:inherit}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.panel[hidden]{display:none}
+</style></head><body><div class="wrap">
+<div class="nb" style="background:var(--y)"><h1>Anthropic(ANT) 상장 분석 · Claude 2026</h1>
+<div>기준일 2026-12-11 종가 · 재무: SEC 424B4 요약 손익표(USD 백만) · 주가: Yahoo Finance · 기능: Anthropic 뉴스룸 + claude.com changelog</div>
+<div class="muted">교육용 분석이며 투자 권유가 아닙니다.</div></div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="sum">요약</button><button class="tab" role="tab" aria-selected="false" data-t="fin">재무</button>
+<button class="tab" role="tab" aria-selected="false" data-t="px">주가</button><button class="tab" role="tab" aria-selected="false" data-t="feat">2026 기능</button>
+<button class="tab" role="tab" aria-selected="false" data-t="val">밸류 계산기</button><button class="tab" role="tab" aria-selected="false" data-t="dia">다이어그램</button></div>
+
+<section class="panel" id="sum"><div class="grid">
+<div class="kpi" style="background:var(--y)"><b>$33.2B</b><span>2026년 1~9월 매출 · 전년 동기 대비 +1,206%</span></div>
+<div class="kpi" style="background:var(--l)"><b>+12%</b><span>9M 조정영업이익률 (GAAP -4%)</span></div>
+<div class="kpi" style="background:var(--p)"><b>-$104.0B</b><span>9M 순손실 · 90.7%가 공정가치 변동(비현금)</span></div>
+<div class="kpi" style="background:var(--c)"><b>$121.64</b><span>12/11 종가 · 공모가 $83 대비 +46.6%</span></div>
+<div class="kpi" style="background:var(--v)"><b>108건</b><span>2026년 주요·핵심 기능 (모델 발표 12회·15개)</span></div>
+<div class="kpi" style="background:var(--o)"><b>$93.5B</b><span>공모 총액(추가배정 옵션 전량 포함)</span></div></div></section>
+
+<section class="panel" id="fin" hidden><div class="nb"><h2>재무 지표 전환</h2>
+<div class="row" id="finBtns"></div><svg id="finChart" viewBox="0 0 900 380" width="100%" role="img" aria-label="재무 차트"></svg>
+<div class="muted" id="finNote"></div></div></section>
+
+<section class="panel" id="px" hidden><div class="nb"><h2>상장 후 종가 (공모가 $83 점선)</h2>
+<svg id="pxChart" viewBox="0 0 900 360" width="100%" role="img" aria-label="주가 차트"></svg><div class="muted">점에 마우스를 올리면 날짜·시가·종가·공모가 대비 수익률이 보입니다.</div></div></section>
+
+<section class="panel" id="feat" hidden><div class="nb"><h2>2026 기능 데이터베이스</h2>
+<div class="row"><select id="fCat" aria-label="분류"></select><select id="fMon" aria-label="월"></select><select id="fSt" aria-label="단계"></select>
+<input type="search" id="fQ" placeholder="검색 (예: Code, Opus, 보안)" aria-label="검색"><span id="fCnt" class="chip" style="background:var(--l)"></span></div>
+<svg id="monChart" viewBox="0 0 900 170" width="100%" role="img" aria-label="월별 건수"></svg>
+<div style="max-height:460px;overflow:auto;margin-top:10px"><table><thead><tr><th>날짜</th><th>분류</th><th>기능·발표</th><th>단계</th><th>출처</th></tr></thead><tbody id="fBody"></tbody></table></div>
+<div class="muted">changelog 공개 범위는 2026-04-23부터이며, 1~4월은 Anthropic 뉴스룸 발표로 보완했습니다(N=뉴스룸, C=changelog).</div></div></section>
+
+<section class="panel" id="val" hidden><div class="nb"><h2>밸류에이션 계산기</h2>
+<label for="pS">주가: <span id="pV"></span></label><input type="range" id="pS" min="60" max="200" step="0.5">
+<div class="row" style="margin-top:12px"><label for="bS">매출 기준</label><select id="bS"><option value="ttm">TTM 매출 $35.3B</option><option value="q3">3분기 매출×4 $68.0B (단순 연환산)</option></select></div>
+<div class="grid" id="valOut"></div>
+<div class="muted">주식 수 가정: Yahoo 시가총액 ÷ 12/11 종가로 역산한 약 133.7억 주(전체 클래스 포함 추정, 원문 미대조). 실제 희석주식수와 다를 수 있습니다.</div></div></section>
+
+<section class="panel" id="dia" hidden><div class="nb"><h2>기능이 매출이 되는 구조 (분석자 해석)</h2>
+<svg viewBox="0 0 900 430" width="100%" role="img" aria-label="플라이휠 다이어그램" id="fly"></svg>
+<div class="muted">각 상자의 숫자는 SEC 424B4 공시값, 화살표 연결은 분석자의 해석입니다.</div></div></section>
+<div class="tip" id="tip"></div></div>
+<style>.big .kw{display:block;font-size:.42em;line-height:1.2;margin-top:4px;font-weight:700}</style>
+<script>
+(function(){
+const FX=1319.60;window.FX=FX;
+const won=w=>{const a=Math.abs(w),s=w<0?'-':'';let t;if(a>=1e12){const v=a/1e12;t=v.toLocaleString('ko-KR',{maximumFractionDigits:v>=1000?0:1})+'조 원'}else if(a>=1e8){const v=a/1e8;t=v.toLocaleString('ko-KR',{maximumFractionDigits:v>=100?0:1})+'억 원'}else t=Math.round(a).toLocaleString('ko-KR')+'원';return s+t};
+const krw=usd=>won(usd*FX);window.won=won;window.krw=krw;
+const U={T:1e12,B:1e9,M:1e6,K:1e3},HU={'조':1e12,'억':1e8,'천만':1e7,'백만':1e6,'만':1e4,'천':1e3};
+const num=s=>parseFloat(s.replace(/,/g,''));
+const DONE='(?!\\s?\\([-\\d,.~]+(?:조|억)?\\s?원\\))';
+const RX=new RegExp('(-?)\\$(\\d+(?:,\\d{3})*(?:\\.\\d+)?)(?:~(\\d+(?:,\\d{3})*(?:\\.\\d+)?))?([TBMK])?(\\+)?(?![\\d.~TBMK+]|,\\d)'+DONE,'g');
+const RH=new RegExp('(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s?(조|억|천만|백만|만|천)?\\s?달러'+DONE,'g');
+function conv(t){
+ t=t.replace(RX,(m,neg,a,b,u)=>{const k=U[u]||1,sg=neg?-1:1;const w1=krw(sg*num(a)*k);if(b!==undefined){const w2=krw(sg*num(b)*k);const unit=w1.replace(/^[-\d,.]+/,'');const u2=w2.replace(/^[-\d,.]+/,'');return `${m} (${unit==u2?w1.slice(0,w1.length-unit.length)+'~'+w2:w1+'~'+w2})`}return `${m} (${w1})`});
+ t=t.replace(RH,(m,a,u)=>`${m} (${krw(num(a)*(HU[u]||1))})`);return t}
+window.convKRW=conv;
+const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT']);
+const BIG=n=>{const e=n.parentElement;return e&&e.classList&&e.classList.contains('big')?e:null};
+const KW=/\s\(([-\d,.~]+(?:조|억)?\s?원)\)/g;
+function apply(n){const b=BIG(n);if(b&&b.querySelector('.kw'))return;const v=conv(n.nodeValue);if(b&&KW.test(v)){KW.lastIndex=0;b.innerHTML=v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(KW,'<span class="kw">$1</span>');return}KW.lastIndex=0;if(v!==n.nodeValue)n.nodeValue=v}
+window.applyKRW=apply;
+function walk(root){const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>SKIP.has(n.parentNode&&n.parentNode.nodeName)?2:(/\$\d|\d\s?(조|억|천만|백만|만|천)?\s?달러/.test(n.nodeValue)?1:2)});const ns=[];while(it.nextNode())ns.push(it.currentNode);for(const n of ns)apply(n)}
+window.walkKRW=walk;
+const go=()=>{walk(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')apply(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)apply(n);else if(n.nodeType===1)walk(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+if(document.body)go();else addEventListener('DOMContentLoaded',go);
+})();
+</script>
+<script>
+const D={"periods": ["FY2023", "FY2024", "FY2025", "9M2025", "9M2026"], "is": {"매출(Revenue)": [41, 386, 4585, 2545, 33242], "컴퓨트·인프라": [433, 2522, 7326, 4381, 18808], "인건비(주식보상 포함)": [95, 454, 1839, 1027, 4863], "Bartz 합의금": [0, 0, 1500, 1500, 0], "영업·마케팅·파트너십": [2, 43, 568, 322, 5529], "기타 운영·관리": [62, 347, 1412, 539, 5302], "총영업비용": [592, 3366, 12645, 7769, 34502], "영업손실": [-551, -2980, -8060, -5224, -1260], "이자수익": [69, 106, 431, 239, 2359], "전환사채·파생·SAFE 공정가치 변동": [-1045, -5434, -34308, -20107, -94324], "기타영업외손익": [-2, 0, -8, -3, -10397], "영업외손익 합계": [-978, -5328, -33885, -19871, -102362], "법인세비용차감전손실": [-1529, -8308, -41945, -25095, -103622], "법인세": [2, 1, 20, 12, 417], "순손실": [-1531, -8309, -41965, -25107, -104039], "조정영업이익(Non-GAAP)": [-522, -2788, -4854, -3133, 4081], "조정순이익(Non-GAAP)": [-457, -2683, -4455, -2911, 5591]}, "prices": [["2026-11-19", 111.5, 97.17], ["2026-11-20", 89.86, 88.91], ["2026-11-23", 93.65, 87.64], ["2026-11-24", 83.4, 81.91], ["2026-11-25", 77.93, 82.79], ["2026-11-27", 84.99, 91.88], ["2026-11-30", 96.62, 106.45], ["2026-12-01", 104.89, 110.76], ["2026-12-02", 106.9, 111.78], ["2026-12-03", 116.84, 121.04], ["2026-12-04", 120.52, 126.0], ["2026-12-07", 118.8, 115.68], ["2026-12-08", 114.6, 116.8], ["2026-12-09", 115.86, 118.47], ["2026-12-10", 120.18, 116.2], ["2026-12-11", 117.55, 121.64]], "features": [["2026-01-11", "산업 솔루션", "헬스케어·생명과학용 Claude 확대", "발표", "N"], ["2026-01-13", "기업·조직", "Anthropic Labs 출범", "발표", "N"], ["2026-01-22", "안전·정책", "Claude 새 헌법(constitution) 공개", "발표", "N"], ["2026-02-03", "Claude Code·개발", "Apple Xcode가 Claude Agent SDK 지원", "발표", "N"], ["2026-02-05", "모델", "Claude Opus 4.6", "정식 출시", "N"], ["2026-02-17", "모델", "Claude Sonnet 4.6", "정식 출시", "N"], ["2026-02-20", "보안", "방어자용 프런티어 사이버보안 기능 제공", "발표", "N"], ["2026-02-25", "기업·조직", "Vercept 인수(컴퓨터 사용 강화)", "발표", "N"], ["2026-03-12", "생태계", "Claude Partner Network에 1억 달러 투자", "발표", "N"], ["2026-04-04", "보안", "Project Glasswing 출범", "발표", "N"], ["2026-04-16", "모델", "Claude Opus 4.7", "정식 출시", "N"], ["2026-04-17", "Claude 앱", "Claude Design (Anthropic Labs)", "출시", "N"], ["2026-04-23", "Claude 앱", "일상 앱 15종 커넥터 연결", "정식 출시", "C"], ["2026-04-23", "플랫폼·API", "관리형 에이전트 메모리", "베타", "C"], ["2026-04-28", "산업 솔루션", "Claude for Creative Work(Blender·Adobe·Ableton 커넥터)", "정식 출시", "C"], ["2026-04-30", "보안", "Claude Security, Enterprise 공개 베타", "베타", "C"], ["2026-05-05", "산업 솔루션", "금융 서비스용 에이전트 템플릿 10종", "발표", "C"], ["2026-05-07", "Claude 앱", "Claude for Excel·PowerPoint·Word 정식 출시", "정식 출시", "C"], ["2026-05-11", "플랫폼·API", "Claude Platform on AWS 정식 출시", "정식 출시", "C"], ["2026-05-11", "Claude Code·개발", "목표 설정 시 달성까지 계속 작업(goal)", "정식 출시", "C"], ["2026-05-11", "Claude Code·개발", "에이전트 뷰", "베타", "C"], ["2026-05-12", "산업 솔루션", "법률 소프트웨어 커넥터 20+·플러그인 12", "정식 출시", "C"], ["2026-05-13", "산업 솔루션", "Claude for Small Business", "정식 출시", "C"], ["2026-05-18", "기업·조직", "Stainless 인수(SDK)", "발표", "N"], ["2026-05-19", "플랫폼·API", "MCP 터널(리서치 프리뷰)", "베타", "C"], ["2026-05-28", "모델", "Claude Opus 4.8", "정식 출시", "N"], ["2026-05-28", "Claude Code·개발", "동적 워크플로(수백 개 서브에이전트)", "베타", "C"], ["2026-05-29", "Claude 앱", "채팅에서 플러그인 사용", "정식 출시", "C"], ["2026-06-01", "엔터프라이즈·관리", "Claude Platform 고객관리 암호화키(CMEK)", "정식 출시", "C"], ["2026-06-09", "모델", "Claude Fable 5 · Claude Mythos 5", "정식 출시", "N"], ["2026-06-09", "플랫폼·API", "관리형 에이전트 예약 실행", "베타", "C"], ["2026-06-12", "안전·정책", "미 정부 지시로 Fable 5·Mythos 5 접근 중단", "이벤트", "N"], ["2026-06-15", "엔터프라이즈·관리", "Enterprise 미국 전용 추론·CMEK", "정식 출시", "C"], ["2026-06-17", "Claude 앱", "Claude Design 디자인 시스템 연동", "베타", "C"], ["2026-06-23", "Claude 앱", "Claude Tag(Slack)", "베타", "C"], ["2026-06-29", "플랫폼·API", "Microsoft Foundry의 Claude 정식 출시", "정식 출시", "C"], ["2026-06-30", "모델", "Fable 5 재배포 · Claude Sonnet 5", "정식 출시", "N"], ["2026-06-30", "Claude 앱", "Claude Science 베타", "베타", "C"], ["2026-06-30", "Claude 앱", "Linux용 Claude Desktop", "베타", "C"], ["2026-07-07", "Claude 앱", "Claude Cowork 웹·모바일 제공", "베타", "C"], ["2026-07-07", "Claude 앱", "Microsoft 365 커넥터 쓰기 지원", "정식 출시", "C"], ["2026-07-10", "Claude 앱", "메모리를 항목 단위로 개편", "정식 출시", "C"], ["2026-07-14", "산업 솔루션", "Claude for Teachers(미국 K-12 교사 무료)", "정식 출시", "C"], ["2026-07-22", "보안", "Claude Code 취약점 스캔", "베타", "C"], ["2026-07-23", "Claude 앱", "음성 모드 Opus·Sonnet 탑재, 도구 사용", "베타", "C"], ["2026-07-24", "모델", "Claude Opus 5", "정식 출시", "N"], ["2026-07-28", "플랫폼·API", "MCP 5차 스펙(서버리스·엣지)", "발표", "C"], ["2026-08-05", "엔터프라이즈·관리", "Compliance API 셀프서브", "정식 출시", "C"], ["2026-08-06", "Claude Code·개발", "자체 컴퓨트에서 Claude Code 세션 실행", "베타", "C"], ["2026-08-07", "Claude Code·개발", "Auto 모드가 기본 모드로", "정식 출시", "C"], ["2026-08-19", "플랫폼·API", "Computer use 정식 출시", "정식 출시", "C"], ["2026-08-19", "플랫폼·API", "Files·Skills API 정식 출시", "정식 출시", "C"], ["2026-08-20", "플랫폼·API", "Python SDK 1.0", "정식 출시", "C"], ["2026-08-20", "Claude 앱", "Claude Academy", "정식 출시", "C"], ["2026-08-25", "Claude 앱", "채팅·Cowork 공통 메모리, 사용자 편집", "정식 출시", "C"], ["2026-08-26", "Claude 앱", "Claude in Chrome 정식 출시", "정식 출시", "C"], ["2026-08-26", "Claude 앱", "Cowork 전용 브라우저", "정식 출시", "C"], ["2026-09-01", "모델", "Claude Fable 5.1 · Mythos 5.1", "정식 출시", "C"], ["2026-09-01", "안전·정책", "Enterprise Frontier Safeguards", "발표", "C"], ["2026-09-02", "Claude 앱", "플러그인 공유", "정식 출시", "C"], ["2026-09-14", "산업 솔루션", "Claude for Financial Advisors", "정식 출시", "C"], ["2026-09-15", "산업 솔루션", "Salesforce in Claude", "베타", "C"], ["2026-09-16", "Claude 앱", "Cowork와 채팅을 하나의 Claude로 통합", "정식 출시", "C"], ["2026-09-16", "Claude 앱", "대화 중 디자인·덱·문서 생성", "베타", "C"], ["2026-09-22", "모델", "Claude Opus 5.5", "정식 출시", "C"], ["2026-09-23", "Claude Code·개발", "Claude Code 클라우드 세션 정식 출시", "정식 출시", "C"], ["2026-09-23", "생태계", "Claude Marketplace", "정식 출시", "C"], ["2026-09-28", "모델", "Claude Sonnet 5.5", "정식 출시", "C"], ["2026-10-01", "Claude Code·개발", "Claude Code mods(동작 커스터마이즈)", "정식 출시", "C"], ["2026-10-05", "Claude 앱", "Claude for Google Workspace(Docs·Sheets·Slides)", "베타", "C"], ["2026-10-07", "모델", "Claude Haiku 5.5 (Haiku 4.5 대비 약 75% 저렴)", "정식 출시", "C"], ["2026-10-07", "플랫폼·API", "Max·Ultra·Team 플랜 월간 API 크레딧", "발표", "C"], ["2026-10-08", "Claude 앱", "Claude Docs·Slides·Design 정식 출시(Free 포함)", "정식 출시", "C"], ["2026-10-08", "Claude 앱", "Claude Dashboards · Claude Motion", "베타", "C"], ["2026-10-08", "보안", "오픈소스용 OSS Scanner", "발표", "C"], ["2026-10-09", "플랫폼·API", "관리형 에이전트 동적 워크플로", "베타", "C"], ["2026-10-14", "플랫폼·API", "OpenTelemetry 내보내기", "베타", "C"], ["2026-10-15", "Claude Code·개발", "Code Review 정식 출시(약 3배 빨라짐)", "정식 출시", "C"], ["2026-10-15", "모델", "Opus 5.5 고속 모드 정식 출시", "정식 출시", "C"], ["2026-10-21", "Claude 앱", "Claude Duet(리서치 프리뷰)", "베타", "C"], ["2026-10-21", "보안", "Claude Security 코드 변경 상시 스캔", "베타", "C"], ["2026-10-21", "플랫폼·API", "API 버전 2026-10-21 · 새 주요 SDK", "정식 출시", "C"], ["2026-10-22", "플랫폼·API", "Agent Skills를 Agentic AI Foundation에 기증", "발표", "N"], ["2026-10-22", "플랫폼·API", "Claude Models on Google Cloud", "정식 출시", "C"], ["2026-10-23", "Claude 앱", "통합 Claude 정식 출시", "정식 출시", "C"], ["2026-10-23", "Claude 앱", "Claude Tag API", "베타", "C"], ["2026-10-30", "Claude 앱", "Max 20x 플랜 → Ultra", "발표", "C"], ["2026-11-02", "Claude 앱", "개인 Microsoft 계정 연결", "정식 출시", "C"], ["2026-11-05", "Claude 앱", "개인 금융 기능", "베타", "C"], ["2026-11-05", "엔터프라이즈·관리", "보안 센터·중앙 집중식 관리", "베타", "C"], ["2026-11-09", "모델", "Claude Fable 5.2 · Mythos 5.2", "정식 출시", "C"], ["2026-11-10", "Claude 앱", "Claude Dashboards → Claude Data 정식 출시", "정식 출시", "C"], ["2026-11-10", "Claude 앱", "Claude Sheets · Claude Whiteboards", "베타", "C"], ["2026-11-12", "Claude 앱", "Claude Meetings", "베타", "C"], ["2026-11-12", "산업 솔루션", "Claude for Manufacturing", "정식 출시", "C"], ["2026-11-17", "Claude 앱", "Claude for Outlook 정식 출시", "정식 출시", "C"], ["2026-11-20", "엔터프라이즈·관리", "Team·Enterprise 컴퓨터 사용", "베타", "C"], ["2026-11-20", "Claude 앱", "플러그인·스킬·커넥터 통합 페이지", "정식 출시", "C"], ["2026-11-23", "Claude Code·개발", "Claude Ship", "베타", "C"], ["2026-11-24", "Claude 앱", "프로젝트(병렬 스레드)", "베타", "C"], ["2026-11-24", "Claude 앱", "아티팩트를 앱으로 설치(Mac·Windows)", "베타", "C"], ["2026-11-24", "플랫폼·API", "MCP elicitation 정식 출시", "정식 출시", "C"], ["2026-12-01", "Claude 앱", "Apple Watch용 Claude", "출시", "C"], ["2026-12-01", "플랫폼·API", "Bedrock용 관리형 에이전트", "베타", "C"], ["2026-12-01", "Claude 앱", "Claude Design을 Claude에 통합", "출시", "C"], ["2026-12-02", "Claude 앱", "Claude Science 통합", "베타", "C"], ["2026-12-03", "플랫폼·API", "Terraform으로 Claude Platform 관리", "베타", "C"], ["2026-12-07", "Claude 앱", "Claude Tag 읽기 전용 GitHub 접근", "출시", "C"]], "offer": 83, "mcap": 1625918406656, "close": 121.64, "ttm": 35282, "q3": 17000};
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString("en-US");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));
+ document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!==b.dataset.t);});
+const tip=$("#tip");function showTip(e,h){tip.innerHTML=h;tip.style.display="block";tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";}function hideTip(){tip.style.display="none";}
+const NS="http://www.w3.org/2000/svg";function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;}
+// 재무
+const views={"매출":{keys:["매출(Revenue)"],c:["#FF6B9D"],note:"FY2023 41 (541억 원) → FY2025 4,585 (6.1조 원) → 9M2026 33,242 (43.9조 원) (USD mm)"},
+ "매출 vs 컴퓨트":{keys:["매출(Revenue)","컴퓨트·인프라"],c:["#FF6B9D","#4CC9F0"],note:"9M2026에 처음으로 매출이 컴퓨트·인프라 비용을 넘어섬(+14,434 = 19조 원)"},
+ "영업손실 vs 조정영업이익":{keys:["영업손실","조정영업이익(Non-GAAP)"],c:["#FF9F43","#B8F35A"],note:"조정영업이익(회사 기준 Non-GAAP)은 9M2026에 4,081(5.4조 원)로 흑자 전환"},
+ "순손실 분해":{keys:["영업손실","전환사채·파생·SAFE 공정가치 변동","순손실"],c:["#FF9F43","#A78BFA","#111111"],note:"순손실의 대부분은 공정가치 변동(비현금)"}};
+function drawFin(name){const v=views[name],svg=$("#finChart");svg.innerHTML="";const W=900,H=380,L=70,B=330,T=20;
+ const vals=v.keys.flatMap(k=>D.is[k]);const mx=Math.max(0,...vals),mn=Math.min(0,...vals);const y=x=>T+(mx-x)/(mx-mn||1)*(B-T);
+ el("line",{x1:L,x2:W-10,y1:y(0),y2:y(0),stroke:"#111","stroke-width":3},svg);
+ for(let i=0;i<=4;i++){const val=mn+(mx-mn)*i/4;el("text",{x:L-8,y:y(val)+4,"text-anchor":"end","font-size":12},svg).textContent=fmt(Math.round(val));}
+ const gw=(W-L-20)/D.periods.length,bw=(gw-24)/v.keys.length;
+ D.periods.forEach((p,i)=>{el("text",{x:L+gw*i+gw/2,y:B+30,"text-anchor":"middle","font-size":14,"font-weight":700},svg).textContent=p;
+  v.keys.forEach((k,j)=>{const val=D.is[k][i];const r=el("rect",{x:L+gw*i+12+bw*j,y:Math.min(y(val),y(0)),width:bw-4,height:Math.max(2,Math.abs(y(val)-y(0))),fill:v.c[j],stroke:"#111","stroke-width":2.5},svg);
+   r.onmousemove=e=>showTip(e,`${p} · ${k}<br>${fmt(val)} (USD mm) · ${krw(val*1e6)}`);r.onmouseleave=hideTip;});});
+ v.keys.forEach((k,j)=>{el("rect",{x:L+j*260,y:2,width:14,height:14,fill:v.c[j],stroke:"#111"},svg);el("text",{x:L+20+j*260,y:14,"font-size":13,"font-weight":700},svg).textContent=k;});
+ $("#finNote").textContent=v.note+" · 출처: SEC 424B4 요약 손익표";
+ document.querySelectorAll("#finBtns .btn").forEach(b=>b.classList.toggle("on",b.textContent===name));}
+Object.keys(views).forEach(n=>{const b=document.createElement("button");b.className="btn";b.textContent=n;b.onclick=()=>drawFin(n);$("#finBtns").appendChild(b);});drawFin("매출");
+// 주가
+(function(){const svg=$("#pxChart"),W=900,H=360,L=50,B=310,T=20,ps=D.prices,mx=140,mn=60;const x=i=>L+i*(W-L-20)/(ps.length-1),y=v=>T+(mx-v)/(mx-mn)*(B-T);
+ for(let v=60;v<=140;v+=20){el("line",{x1:L,x2:W-20,y1:y(v),y2:y(v),stroke:"#ddd"},svg);el("text",{x:L-6,y:y(v)+4,"text-anchor":"end","font-size":12},svg).textContent=v;}
+ el("line",{x1:L,x2:W-20,y1:y(D.offer),y2:y(D.offer),stroke:"#111","stroke-width":3,"stroke-dasharray":"8 6"},svg);
+ el("polyline",{points:ps.map((p,i)=>x(i)+","+y(p[2])).join(" "),fill:"none",stroke:"#FF6B9D","stroke-width":5},svg);
+ ps.forEach((p,i)=>{const r=el("rect",{x:x(i)-7,y:y(p[2])-7,width:14,height:14,fill:"#fff",stroke:"#111","stroke-width":3},svg);
+  r.onmousemove=e=>showTip(e,`${p[0]}<br>시가 $${p[1]} · 종가 $${p[2]}<br>공모가 대비 ${((p[2]/D.offer-1)*100).toFixed(1)}%`);r.onmouseleave=hideTip;
+  if(i%3===0||i===ps.length-1)el("text",{x:x(i),y:B+24,"text-anchor":"middle","font-size":12},svg).textContent=p[0].slice(5);});})();
+// 기능
+const cats=["전체",...new Set(D.features.map(f=>f[1]))],mons=["전체",...new Set(D.features.map(f=>f[0].slice(0,7)))],sts=["전체",...new Set(D.features.map(f=>f[3]))];
+[["#fCat",cats],["#fMon",mons],["#fSt",sts]].forEach(([s,a])=>a.forEach(v=>{const o=document.createElement("option");o.textContent=v;$(s).appendChild(o);}));
+const colr={"모델":"#FF6B9D","Claude 앱":"#FFD23F","플랫폼·API":"#4CC9F0","Claude Code·개발":"#B8F35A","보안":"#FF9F43","산업 솔루션":"#A78BFA"};
+function renderF(){const c=$("#fCat").value,m=$("#fMon").value,st=$("#fSt").value,q=$("#fQ").value.trim().toLowerCase();
+ const rows=D.features.filter(f=>(c==="전체"||f[1]===c)&&(m==="전체"||f[0].startsWith(m))&&(st==="전체"||f[3]===st)&&(!q||(f[2]+f[1]).toLowerCase().includes(q)));
+ $("#fBody").innerHTML=rows.map(f=>`<tr><td>${f[0]}</td><td><span class="chip" style="background:${colr[f[1]]||"#fff"}">${f[1]}</span></td><td>${f[2]}</td><td>${f[3]}</td><td>${f[4]}</td></tr>`).join("");
+ $("#fCnt").textContent=rows.length+"건";
+ const svg=$("#monChart");svg.innerHTML="";const ms=mons.slice(1),cnt=ms.map(mm=>rows.filter(f=>f[0].startsWith(mm)).length),mx=Math.max(1,...cnt),bw=860/ms.length;
+ ms.forEach((mm,i)=>{const h=cnt[i]/mx*120;el("rect",{x:20+i*bw+6,y:140-h,width:bw-12,height:h,fill:"#FFD23F",stroke:"#111","stroke-width":2.5},svg);
+  el("text",{x:20+i*bw+bw/2,y:162,"text-anchor":"middle","font-size":12},svg).textContent=mm.slice(5)+"월";
+  el("text",{x:20+i*bw+bw/2,y:134-h,"text-anchor":"middle","font-size":12,"font-weight":700},svg).textContent=cnt[i];});}
+["#fCat","#fMon","#fSt"].forEach(s=>$(s).onchange=renderF);$("#fQ").oninput=renderF;renderF();
+// 밸류
+const SHARES=D.mcap/D.close;$("#pS").value=D.close;
+function renderV(){const p=+$("#pS").value,base=$("#bS").value==="ttm"?D.ttm:D.q3*4;const mc=p*SHARES/1e9;$("#pV").textContent="$"+p.toFixed(2);
+ const cards=[["시가총액",`$${(mc/1000).toFixed(2)}T`,"#FFD23F"],["매출 배수",`${(mc*1000/base).toFixed(1)}x`,"#FF6B9D"],["공모가 대비",`${((p/D.offer-1)*100).toFixed(1)}%`,"#B8F35A"],["Series H($965B) 대비",`${(mc/965).toFixed(2)}x`,"#4CC9F0"]];
+ $("#valOut").innerHTML=cards.map(c=>`<div class="kpi" style="background:${c[2]}"><b>${c[1]}</b><span>${c[0]}</span></div>`).join("");}
+$("#pS").oninput=renderV;$("#bS").onchange=renderV;renderV();
+// 다이어그램
+(function(){const svg=$("#fly"),cx=450,cy=215,rx=320,ry=160,n=[["프런티어 모델","연 12회 발표","#FFD23F"],["제품 표면 확장","Claude Code·Cowork·Tag","#FF6B9D"],["엔터프라이즈 도입","10만$+ 고객 11,900+","#4CC9F0"],["매출 성장","9M +1,206%","#B8F35A"],["컴퓨트 투자","9M $18.8B","#A78BFA"]];
+ const P=n.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n.length;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)];});
+ el("defs",{},svg).innerHTML='<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>';
+ P.forEach((p,i)=>{const q=P[(i+1)%P.length],a=[p[0]+(q[0]-p[0])*.32,p[1]+(q[1]-p[1])*.32],b=[p[0]+(q[0]-p[0])*.68,p[1]+(q[1]-p[1])*.68];
+  el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#111","stroke-width":5,"marker-end":"url(#ar)"},svg);});
+ P.forEach((p,i)=>{el("rect",{x:p[0]-105+6,y:p[1]-38+6,width:210,height:76,fill:"#111"},svg);el("rect",{x:p[0]-105,y:p[1]-38,width:210,height:76,fill:n[i][2],stroke:"#111","stroke-width":3},svg);
+  el("text",{x:p[0],y:p[1]-6,"text-anchor":"middle","font-size":17,"font-weight":800},svg).textContent=n[i][0];
+  el("text",{x:p[0],y:p[1]+18,"text-anchor":"middle","font-size":13},svg).textContent=n[i][1];});
+ el("text",{x:cx,y:cy+6,"text-anchor":"middle","font-size":15,"font-weight":800},svg).textContent="NRR 약 900%";})();
+</script></body></html>

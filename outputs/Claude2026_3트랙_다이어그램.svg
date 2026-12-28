@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<rect width="1600" height="800" fill="#FFFDF5"/>
+<text x="40" y="54" font-size="32" font-weight="800" fill="#111">Claude 2026: 모델 · 제품 · 상장 3트랙 타임라인</text>
+<text x="40" y="84" font-size="15" fill="#444">출처: Anthropic 뉴스룸 · claude.com changelog · SEC 공시 (날짜는 발표일 기준)</text>
+<line x1="210.0" y1="110" x2="210.0" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="266.25" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">1월</text>
+<line x1="322.5" y1="110" x2="322.5" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="378.75" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">2월</text>
+<line x1="435.0" y1="110" x2="435.0" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="491.25" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">3월</text>
+<line x1="547.5" y1="110" x2="547.5" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="603.75" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">4월</text>
+<line x1="660.0" y1="110" x2="660.0" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="716.25" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">5월</text>
+<line x1="772.5" y1="110" x2="772.5" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="828.75" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">6월</text>
+<line x1="885.0" y1="110" x2="885.0" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="941.25" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">7월</text>
+<line x1="997.5" y1="110" x2="997.5" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="1053.75" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">8월</text>
+<line x1="1110.0" y1="110" x2="1110.0" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="1166.25" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">9월</text>
+<line x1="1222.5" y1="110" x2="1222.5" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="1278.75" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">10월</text>
+<line x1="1335.0" y1="110" x2="1335.0" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="1391.25" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">11월</text>
+<line x1="1447.5" y1="110" x2="1447.5" y2="740" stroke="#ddd" stroke-width="2"/>
+<text x="1503.75" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#111">12월</text>
+<rect x="46" y="146" width="150" height="60" fill="#111"/><rect x="40" y="140" width="150" height="60" fill="#FF6B9D" stroke="#111" stroke-width="4"/>
+<text x="115" y="177" text-anchor="middle" font-size="19" font-weight="800">모델</text>
+<line x1="210" y1="170" x2="1560" y2="170" stroke="#111" stroke-width="4"/>
+<rect x="46" y="356" width="150" height="60" fill="#111"/><rect x="40" y="350" width="150" height="60" fill="#FFD23F" stroke="#111" stroke-width="4"/>
+<text x="115" y="387" text-anchor="middle" font-size="19" font-weight="800">제품·플랫폼</text>
+<line x1="210" y1="380" x2="1560" y2="380" stroke="#111" stroke-width="4"/>
+<rect x="46" y="576" width="150" height="60" fill="#111"/><rect x="40" y="570" width="150" height="60" fill="#4CC9F0" stroke="#111" stroke-width="4"/>
+<text x="115" y="607" text-anchor="middle" font-size="19" font-weight="800">자본시장</text>
+<line x1="210" y1="600" x2="1560" y2="600" stroke="#111" stroke-width="4"/>
+<rect x="328.01612903225805" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="337.01612903225805" y="140" text-anchor="middle" font-size="13" font-weight="700">Opus 4.6</text>
+<rect x="371.56451612903226" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="380.56451612903226" y="210" text-anchor="middle" font-size="13" font-weight="700">Sonnet 4.6</text>
+<rect x="592.9354838709678" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="601.9354838709678" y="238" text-anchor="middle" font-size="13" font-weight="700">Opus 4.7</text>
+<rect x="748.983870967742" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="757.983870967742" y="140" text-anchor="middle" font-size="13" font-weight="700">Opus 4.8</text>
+<rect x="792.5322580645161" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="801.5322580645161" y="210" text-anchor="middle" font-size="13" font-weight="700">Fable 5 · Mythos 5</text>
+<rect x="868.741935483871" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="877.741935483871" y="238" text-anchor="middle" font-size="13" font-weight="700">Fable 5 재배포 · Sonnet 5</text>
+<rect x="959.4677419354839" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="968.4677419354839" y="140" text-anchor="middle" font-size="13" font-weight="700">Opus 5</text>
+<rect x="1101.0" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="1110.0" y="210" text-anchor="middle" font-size="13" font-weight="700">Fable 5.1 · Mythos 5.1</text>
+<rect x="1177.2096774193549" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="1186.2096774193549" y="238" text-anchor="middle" font-size="13" font-weight="700">Opus 5.5</text>
+<rect x="1198.983870967742" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="1207.983870967742" y="140" text-anchor="middle" font-size="13" font-weight="700">Sonnet 5.5</text>
+<rect x="1235.274193548387" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="1244.274193548387" y="210" text-anchor="middle" font-size="13" font-weight="700">Haiku 5.5</text>
+<rect x="1355.032258064516" y="151" width="18" height="18" fill="#FF6B9D" stroke="#111" stroke-width="3"/>
+<text x="1364.032258064516" y="238" text-anchor="middle" font-size="13" font-weight="700">Fable 5.2 · Mythos 5.2</text>
+<rect x="596.5645161290322" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="605.5645161290322" y="350" text-anchor="middle" font-size="13" font-weight="700">Claude Design</text>
+<rect x="672.7741935483871" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="681.7741935483871" y="420" text-anchor="middle" font-size="13" font-weight="700">Office 앱 정식</text>
+<rect x="694.5483870967741" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="703.5483870967741" y="452" text-anchor="middle" font-size="13" font-weight="700">Small Business</text>
+<rect x="843.3387096774194" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="852.3387096774194" y="350" text-anchor="middle" font-size="13" font-weight="700">Claude Tag</text>
+<rect x="868.741935483871" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="877.741935483871" y="420" text-anchor="middle" font-size="13" font-weight="700">Claude Science</text>
+<rect x="897.7741935483871" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="906.7741935483871" y="452" text-anchor="middle" font-size="13" font-weight="700">Cowork 웹·모바일</text>
+<rect x="1010.2741935483871" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="1019.2741935483871" y="350" text-anchor="middle" font-size="13" font-weight="700">Code Auto 기본</text>
+<rect x="1079.225806451613" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="1088.225806451613" y="420" text-anchor="middle" font-size="13" font-weight="700">Chrome 정식</text>
+<rect x="1155.4354838709678" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="1164.4354838709678" y="452" text-anchor="middle" font-size="13" font-weight="700">Cowork+채팅 통합</text>
+<rect x="1238.9032258064517" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="1247.9032258064517" y="350" text-anchor="middle" font-size="13" font-weight="700">Docs·Slides·Design 정식</text>
+<rect x="1264.3064516129032" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="1273.3064516129032" y="420" text-anchor="middle" font-size="13" font-weight="700">Code Review 정식</text>
+<rect x="1358.6612903225807" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="1367.6612903225807" y="452" text-anchor="middle" font-size="13" font-weight="700">Data·Sheets</text>
+<rect x="1438.5" y="361" width="18" height="18" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+<text x="1447.5" y="350" text-anchor="middle" font-size="13" font-weight="700">Apple Watch</text>
+<rect x="353.4193548387097" y="581" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>
+<text x="362.4193548387097" y="570" text-anchor="middle" font-size="13" font-weight="700">02/12 Series G $380B</text>
+<rect x="748.983870967742" y="581" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>
+<text x="757.983870967742" y="570" text-anchor="middle" font-size="13" font-weight="700">05/28 Series H $965B</text>
+<rect x="763.5" y="581" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>
+<text x="772.5" y="640" text-anchor="middle" font-size="13" font-weight="700">06/01 S-1 비공개 제출</text>
+<rect x="1304.225806451613" y="581" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>
+<text x="1313.225806451613" y="570" text-anchor="middle" font-size="13" font-weight="700">10/26 S-1 공개</text>
+<rect x="1358.6612903225807" y="581" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>
+<rect x="1387.6935483870968" y="581" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>
+<rect x="1391.3225806451612" y="581" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>
+<rect x="1394.9516129032259" y="581" width="18" height="18" fill="#4CC9F0" stroke="#111" stroke-width="3"/>
+<text x="1415.9516129032259" y="640" text-anchor="end" font-size="13" font-weight="700">11/10 로드쇼 → 11/18 공모가 $83 → 11/19 나스닥 상장 → 11/20 종결</text>
+<rect x="1176" y="22" width="380" height="72" fill="#111"/><rect x="1170" y="16" width="380" height="72" fill="#B8F35A" stroke="#111" stroke-width="4"/>
+<text x="1190" y="46" font-size="16" font-weight="800">9M2026 매출 $33.2B (+1,206%)</text><text x="1190" y="74" font-size="15">11/19 나스닥 상장 · 공모가 $83</text>
+<rect x="886" y="266" width="300" height="50" fill="#111"/><rect x="880" y="260" width="300" height="50" fill="#fff" stroke="#111" stroke-width="4"/><text x="894" y="291" font-size="14" font-weight="700">6/12~6/30 Fable 5 접근 중단 후 재배포</text>
+</svg>
