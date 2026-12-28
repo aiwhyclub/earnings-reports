@@ -75,6 +75,7 @@ cd app && python3 -m http.server 8765
 ### 배포 전에 로컬에서 확인
 
 ```bash
+npx vercel pull    # 처음 한 번: Vercel 로그인과 프로젝트 연결
 npx vercel build   # 결과: .vercel/output/static (app/과 같은 파일)
 ```
 
