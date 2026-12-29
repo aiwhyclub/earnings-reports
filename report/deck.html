@@ -54,10 +54,14 @@
 #roadmap .then{background:var(--k);border-top:4px solid var(--ink)}
 #roadmap .then p{font-size:max(24px,calc(2.3*var(--u)));font-weight:700;line-height:1.35;text-wrap:balance;margin-top:calc(.3*var(--u))}
 #roadmap .arw{grid-row:1/-1;align-self:center;width:max(34px,calc(3.1*var(--u)))}
+#roadmap .retro{display:flex;align-items:stretch;margin:0 var(--pad) var(--gap);padding:0;border:4px solid var(--ink);background:var(--y)}
+#roadmap .retro>*{font-size:max(24px,calc(1.9*var(--u)));line-height:1.35;padding:calc(.7*var(--u)) calc(1.7*var(--u))}
+#roadmap .retro p{flex:1 1 auto;font-weight:700;border-left:4px solid var(--ink)}#roadmap .retro b{font-weight:900}
 /* 세로 화면이나 좁은 창: 글자를 줄이지 않고 위에서 아래로 쌓습니다. */
 @media(max-width:1000px){.dk{--pad:20px}.dk nav{gap:8px}.dk nav a{padding:4px 10px}
  #intro .cols{grid-template-columns:minmax(0,1fr)}#intro .box{padding:18px 20px}#intro .cmp{padding:14px 0}#intro footer{flex-direction:column;align-items:stretch;text-align:center}#intro .go{padding:14px 20px}
- #roadmap .cols{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:12px}#roadmap .step{grid-row:auto;grid-template-rows:none}#roadmap .step>*{padding:14px 20px}#roadmap .arw{grid-row:auto;justify-self:center;transform:rotate(90deg)}}
+ #roadmap .cols{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:12px}#roadmap .step{grid-row:auto;grid-template-rows:none}#roadmap .step>*{padding:14px 20px}#roadmap .arw{grid-row:auto;justify-self:center;transform:rotate(90deg)}
+ #roadmap .retro{flex-direction:column}#roadmap .retro>*{padding:10px 20px}#roadmap .retro p{border-left:0;border-top:3px solid var(--ink)}}
 @media(max-width:560px){#intro .cells{display:none}}
 @media print{.dk *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
@@ -121,5 +125,5 @@
     <div class="then"><h3>달라지는 점</h3><p>지금 1곳뿐인 심층 분석을 다른 회사에서도 봅니다</p></div>
   </section>
 </div>
-<footer><p>못 찾은 이유 1위: 등록되지 않은 한글 이름. 큰 회사: SEC 회사 목록의 앞쪽 500곳 (2026-12-28 점검)</p></footer>
+<footer class="retro"><h2>간단 회고</h2><p><b>오늘:</b> Day 6</p><p><b>한 일:</b> 발표 및 릴리스</p><p><b>막힌 것:</b> 없음</p></footer>
 </div>
